@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29",
+  "generated_at": "2026-11-30",
   "collected_by": "collector v1.2 (collect.py)",
   "routing_fleet": {
     "auto_merge": 30,
-    "editor": 117,
+    "editor": 119,
     "pct_auto_merge": 20
   },
   "routing_note": "review_lanes derive from the verdict event store (data/verdicts.jsonl) keyed on recommendation; wouldAutoMerge is shadow-only and surfaced as confirmation, never as the routing signal",
@@ -27,7 +27,7 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-11-23",
-            "lag": "5 days ago"
+            "lag": "6 days ago"
           },
           "drift_prs": 3,
           "drift_approx": true,
@@ -46,8 +46,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 10,
-              "oldest_age_days": 10
+              "median_age_days": 11,
+              "oldest_age_days": 11
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -188,7 +188,7 @@
           "stale": 5,
           "last_sync": {
             "date": "2026-11-23",
-            "lag": "5 days ago"
+            "lag": "6 days ago"
           },
           "drift_prs": 3,
           "drift_approx": true,
@@ -207,8 +207,8 @@
             "verdicts": 18,
             "open_editor": {
               "count": 1,
-              "median_age_days": 10,
-              "oldest_age_days": 10
+              "median_age_days": 11,
+              "oldest_age_days": 11
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -349,7 +349,7 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-11-26",
-            "lag": "2 days ago"
+            "lag": "3 days ago"
           },
           "drift_prs": 0,
           "drift_approx": true,
@@ -368,8 +368,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 3,
-              "median_age_days": 26,
-              "oldest_age_days": 27
+              "median_age_days": 27,
+              "oldest_age_days": 28
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -514,7 +514,7 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "11 days ago"
+            "lag": "12 days ago"
           },
           "drift_prs": 7,
           "drift_approx": true,
@@ -675,7 +675,7 @@
           "stale": 14,
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "50 days ago"
+            "lag": "51 days ago"
           },
           "drift_prs": 14,
           "drift_approx": true,
@@ -694,8 +694,8 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 8,
-              "oldest_age_days": 10
+              "median_age_days": 9,
+              "oldest_age_days": 11
             },
             "auto_merge_recommended": {
               "d7": 2,
@@ -951,7 +951,7 @@
     {
       "repo": "lecture-python.myst",
       "title": "Intermediate Quantitative Economics with Python",
-      "lectures_total": 160,
+      "lectures_total": 163,
       "editions": [
         {
           "lang": "zh-cn",
@@ -964,9 +964,9 @@
           "stale": 57,
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "37 days ago"
+            "lag": "38 days ago"
           },
-          "drift_prs": 24,
+          "drift_prs": 26,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -980,11 +980,11 @@
           "status_label": "Drifting",
           "review_lanes": {
             "mode": "shadow",
-            "verdicts": 70,
+            "verdicts": 72,
             "open_editor": {
-              "count": 10,
+              "count": 12,
               "median_age_days": 18,
-              "oldest_age_days": 35
+              "oldest_age_days": 36
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -992,11 +992,11 @@
             },
             "share": {
               "auto_merge": 9,
-              "editor": 61
+              "editor": 63
             },
             "would_auto_merge": {
-              "n": 44,
-              "agree": 44
+              "n": 46,
+              "agree": 46
             },
             "primary_editor": "HumphreyYang",
             "in_review_slugs": [
@@ -1007,20 +1007,26 @@
               "bounded_rationality",
               "exchange_rate_learning",
               "exponential_families",
+              "gallant_tauchen",
               "genetic_classifier",
               "houthakker_aggregation",
+              "inattentive_permanent_income",
               "information_projections",
               "information_transfer",
               "kesten_processes",
               "learning_approximation",
               "lq_mean_field_games_extensions",
+              "lq_permanent_income",
               "lucas_prescott_search",
               "marimon_mcgrattan_sargent",
               "olg_adaptive_money",
               "opt_transport",
               "pandas_panel",
               "prospects_bounded_rationality",
+              "ramsey_projection",
+              "rational_inattention",
               "robust_permanent_income",
+              "specification_tests",
               "turbulence_inference",
               "two_computation",
               "util_rand_resp",
@@ -1193,6 +1199,10 @@
             {
               "slug": "imp_sample",
               "state": "stale"
+            },
+            {
+              "slug": "inattentive_permanent_income",
+              "state": "missing"
             },
             {
               "slug": "information_market_equilibrium",
@@ -1543,12 +1553,20 @@
               "state": "fresh"
             },
             {
+              "slug": "ramsey_projection",
+              "state": "missing"
+            },
+            {
               "slug": "rand_resp",
               "state": "fresh"
             },
             {
               "slug": "rational_expectations",
               "state": "stale"
+            },
+            {
+              "slug": "rational_inattention",
+              "state": "missing"
             },
             {
               "slug": "rational_learning_re",
