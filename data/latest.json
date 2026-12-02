@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-02",
   "collected_by": "collector v1.2 (collect.py)",
   "routing_fleet": {
     "auto_merge": 30,
@@ -27,7 +27,7 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-11-23",
-            "lag": "7 days ago"
+            "lag": "8 days ago"
           },
           "drift_prs": 3,
           "drift_approx": true,
@@ -46,12 +46,12 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 12,
-              "oldest_age_days": 12
+              "median_age_days": 13,
+              "oldest_age_days": 13
             },
             "auto_merge_recommended": {
               "d7": 0,
-              "d30": 3
+              "d30": 1
             },
             "share": {
               "auto_merge": 9,
@@ -188,7 +188,7 @@
           "stale": 5,
           "last_sync": {
             "date": "2026-11-23",
-            "lag": "7 days ago"
+            "lag": "8 days ago"
           },
           "drift_prs": 3,
           "drift_approx": true,
@@ -207,12 +207,12 @@
             "verdicts": 18,
             "open_editor": {
               "count": 1,
-              "median_age_days": 12,
-              "oldest_age_days": 12
+              "median_age_days": 13,
+              "oldest_age_days": 13
             },
             "auto_merge_recommended": {
               "d7": 0,
-              "d30": 1
+              "d30": 0
             },
             "share": {
               "auto_merge": 2,
@@ -349,7 +349,7 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-11-26",
-            "lag": "4 days ago"
+            "lag": "5 days ago"
           },
           "drift_prs": 0,
           "drift_approx": true,
@@ -368,12 +368,12 @@
             "verdicts": 19,
             "open_editor": {
               "count": 3,
-              "median_age_days": 28,
-              "oldest_age_days": 29
+              "median_age_days": 29,
+              "oldest_age_days": 30
             },
             "auto_merge_recommended": {
               "d7": 0,
-              "d30": 1
+              "d30": 0
             },
             "share": {
               "auto_merge": 6,
@@ -514,7 +514,7 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "13 days ago"
+            "lag": "14 days ago"
           },
           "drift_prs": 7,
           "drift_approx": true,
@@ -675,7 +675,7 @@
           "stale": 14,
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "52 days ago"
+            "lag": "53 days ago"
           },
           "drift_prs": 14,
           "drift_approx": true,
@@ -694,8 +694,8 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 10,
-              "oldest_age_days": 12
+              "median_age_days": 11,
+              "oldest_age_days": 13
             },
             "auto_merge_recommended": {
               "d7": 2,
@@ -964,7 +964,7 @@
           "stale": 57,
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "39 days ago"
+            "lag": "40 days ago"
           },
           "drift_prs": 26,
           "drift_approx": true,
@@ -984,7 +984,7 @@
             "open_editor": {
               "count": 12,
               "median_age_days": 20,
-              "oldest_age_days": 37
+              "oldest_age_days": 38
             },
             "auto_merge_recommended": {
               "d7": 0,
