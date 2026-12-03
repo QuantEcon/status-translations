@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-03",
   "collected_by": "collector v1.2 (collect.py)",
   "routing_fleet": {
     "auto_merge": 30,
-    "editor": 119,
+    "editor": 120,
     "pct_auto_merge": 20
   },
   "routing_note": "review_lanes derive from the verdict event store (data/verdicts.jsonl) keyed on recommendation; wouldAutoMerge is shadow-only and surfaced as confirmation, never as the routing signal",
@@ -27,7 +27,7 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-11-23",
-            "lag": "8 days ago"
+            "lag": "9 days ago"
           },
           "drift_prs": 3,
           "drift_approx": true,
@@ -46,12 +46,12 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 13,
-              "oldest_age_days": 13
+              "median_age_days": 14,
+              "oldest_age_days": 14
             },
             "auto_merge_recommended": {
               "d7": 0,
-              "d30": 1
+              "d30": 0
             },
             "share": {
               "auto_merge": 9,
@@ -188,7 +188,7 @@
           "stale": 5,
           "last_sync": {
             "date": "2026-11-23",
-            "lag": "8 days ago"
+            "lag": "9 days ago"
           },
           "drift_prs": 3,
           "drift_approx": true,
@@ -207,8 +207,8 @@
             "verdicts": 18,
             "open_editor": {
               "count": 1,
-              "median_age_days": 13,
-              "oldest_age_days": 13
+              "median_age_days": 14,
+              "oldest_age_days": 14
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -349,7 +349,7 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-11-26",
-            "lag": "5 days ago"
+            "lag": "6 days ago"
           },
           "drift_prs": 0,
           "drift_approx": true,
@@ -368,8 +368,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 3,
-              "median_age_days": 29,
-              "oldest_age_days": 30
+              "median_age_days": 30,
+              "oldest_age_days": 31
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -514,7 +514,7 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "14 days ago"
+            "lag": "15 days ago"
           },
           "drift_prs": 7,
           "drift_approx": true,
@@ -675,7 +675,7 @@
           "stale": 14,
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "53 days ago"
+            "lag": "54 days ago"
           },
           "drift_prs": 14,
           "drift_approx": true,
@@ -694,8 +694,8 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 11,
-              "oldest_age_days": 13
+              "median_age_days": 12,
+              "oldest_age_days": 14
             },
             "auto_merge_recommended": {
               "d7": 2,
@@ -961,12 +961,12 @@
           "review_state": "stalled",
           "lectures_translated": 149,
           "freshness": "computed",
-          "stale": 57,
+          "stale": 58,
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "40 days ago"
+            "lag": "41 days ago"
           },
-          "drift_prs": 26,
+          "drift_prs": 27,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -980,11 +980,11 @@
           "status_label": "Drifting",
           "review_lanes": {
             "mode": "shadow",
-            "verdicts": 72,
+            "verdicts": 73,
             "open_editor": {
-              "count": 12,
-              "median_age_days": 20,
-              "oldest_age_days": 38
+              "count": 13,
+              "median_age_days": 21,
+              "oldest_age_days": 39
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -992,11 +992,11 @@
             },
             "share": {
               "auto_merge": 9,
-              "editor": 63
+              "editor": 64
             },
             "would_auto_merge": {
-              "n": 46,
-              "agree": 46
+              "n": 47,
+              "agree": 47
             },
             "primary_editor": "HumphreyYang",
             "in_review_slugs": [
@@ -1019,6 +1019,7 @@
               "lq_permanent_income",
               "lucas_prescott_search",
               "marimon_mcgrattan_sargent",
+              "newton_method",
               "olg_adaptive_money",
               "opt_transport",
               "pandas_panel",
@@ -1418,7 +1419,7 @@
             },
             {
               "slug": "newton_method",
-              "state": "fresh"
+              "state": "stale"
             },
             {
               "slug": "odu",
