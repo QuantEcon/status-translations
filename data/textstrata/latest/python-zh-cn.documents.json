@@ -218,8 +218,11 @@
       "synced_at": "2026-10-09",
       "mode": "UPDATE",
       "tool_version": "0.29.3",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 2,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline, pin jax 0.12.1, drop --upgrade from install lines (#1135)",
+        "[ak2, ak_aiyagari, two_computation] Add figure captions and lw=2 (#1081)"
+      ]
     }
   },
   "lectures/ak_aiyagari.md": {
@@ -265,8 +268,10 @@
       "synced_at": "2026-10-09",
       "mode": "UPDATE",
       "tool_version": "0.29.3",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[ak2, ak_aiyagari, two_computation] Add figure captions and lw=2 (#1081)"
+      ]
     }
   },
   "lectures/ar1_bayes.md": {
@@ -412,8 +417,10 @@
       "synced_at": "2026-08-18",
       "mode": "UPDATE",
       "tool_version": "0.26.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline, pin jax 0.12.1, drop --upgrade from install lines (#1135)"
+      ]
     }
   },
   "lectures/bayes_nonconj.md": {
@@ -491,8 +498,10 @@
       "synced_at": "2026-07-21",
       "mode": "NEW",
       "tool_version": "0.20.0",
-      "pending_commits": 1,
+      "pending_commits": 3,
       "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
+        "[information_transfer] Add a lecture on Green's incentives for information transfer (#1119)",
         "[stats_info] Correct the mathematics and add exercises across the Statistics and Information lectures (#1099)"
       ]
     }
@@ -535,8 +544,9 @@
       "synced_at": "2026-07-26",
       "mode": "NEW",
       "tool_version": "0.24.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "[bib] Merge the two entries for Lucas and Prescott (1971) (#1113)",
         "[bounded_rationality] Correct, connect, and extend the Bounded Rationality lectures (#1101)"
       ]
     }
@@ -875,8 +885,10 @@
       "synced_at": "2025-10-15",
       "mode": "RESYNC",
       "tool_version": "0.20.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "Repair the eq:Kalman102 reference in cross_product_trick (#1141)"
+      ]
     }
   },
   "lectures/divergence_measures.md": {
@@ -925,8 +937,10 @@
       "synced_at": "2025-09-12",
       "mode": "RESYNC",
       "tool_version": "0.20.0",
-      "pending_commits": 1,
+      "pending_commits": 3,
       "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
+        "[exponential_families, information_projections] Add two lectures on information geometry (#1129)",
         "[stats_info] Correct the mathematics and add exercises across the Statistics and Information lectures (#1099)"
       ]
     }
@@ -1042,8 +1056,9 @@
       "synced_at": "2026-07-26",
       "mode": "NEW",
       "tool_version": "0.24.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "Upgrade sphinx-exercise to 1.2.2 and restore figure captions in solutions (#1121)",
         "[bounded_rationality] Correct, connect, and extend the Bounded Rationality lectures (#1101)"
       ]
     }
@@ -1180,8 +1195,10 @@
       "synced_at": "2026-10-21",
       "mode": "NEW",
       "tool_version": "0.29.6",
-      "pending_commits": 1,
+      "pending_commits": 3,
       "pending_subjects": [
+        "[ramsey_projection] Matching a Ramsey model to a descriptive model (#1151)",
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
         "[stats_info] Correct the mathematics and add exercises across the Statistics and Information lectures (#1099)"
       ]
     }
@@ -1269,8 +1286,9 @@
       "synced_at": "2026-07-26",
       "mode": "NEW",
       "tool_version": "0.24.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "Upgrade sphinx-exercise to 1.2.2 and restore figure captions in solutions (#1121)",
         "[bounded_rationality] Correct, connect, and extend the Bounded Rationality lectures (#1101)"
       ]
     }
@@ -1355,8 +1373,10 @@
       "synced_at": "2026-08-13",
       "mode": "UPDATE",
       "tool_version": "0.25.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)"
+      ]
     }
   },
   "lectures/harrison_kreps.md": {
@@ -1802,8 +1822,9 @@
       "synced_at": "2026-07-21",
       "mode": "NEW",
       "tool_version": "0.20.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "[information_transfer] Add a lecture on Green's incentives for information transfer (#1119)",
         "[stats_info] Correct the mathematics and add exercises across the Statistics and Information lectures (#1099)"
       ]
     }
@@ -2063,8 +2084,10 @@
       "synced_at": "2026-07-18",
       "mode": "RESYNC",
       "tool_version": "0.17.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/kalman_2.md": {
@@ -2217,8 +2240,11 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 2,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline, pin jax 0.12.1, drop --upgrade from install lines (#1135)",
+        "[kesten_processes] Install jax without --upgrade (#1131)"
+      ]
     }
   },
   "lectures/lagrangian_lqdp.md": {
@@ -2361,8 +2387,9 @@
       "synced_at": "2026-08-20",
       "mode": "NEW",
       "tool_version": "0.26.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "Upgrade sphinx-exercise to 1.2.2 and restore figure captions in solutions (#1121)",
         "[bounded_rationality] Correct, connect, and extend the Bounded Rationality lectures (#1101)"
       ]
     }
@@ -2473,8 +2500,11 @@
       "synced_at": "2026-08-18",
       "mode": "UPDATE",
       "tool_version": "0.26.0",
-      "pending_commits": 1,
+      "pending_commits": 4,
       "pending_subjects": [
+        "[ramsey_projection] Matching a Ramsey model to a descriptive model (#1151)",
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
+        "Raise the build stack to the shared baseline, pin jax 0.12.1, drop --upgrade from install lines (#1135)",
         "[stats_info] Correct the mathematics and add exercises across the Statistics and Information lectures (#1099)"
       ]
     }
@@ -2525,8 +2555,9 @@
       "synced_at": "2026-08-18",
       "mode": "UPDATE",
       "tool_version": "0.26.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
         "[stats_info] Correct the mathematics and add exercises across the Statistics and Information lectures (#1099)"
       ]
     }
@@ -2577,8 +2608,9 @@
       "synced_at": "2026-07-31",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
         "[stats_info] Correct the mathematics and add exercises across the Statistics and Information lectures (#1099)"
       ]
     }
@@ -2947,8 +2979,11 @@
       "synced_at": "2026-08-01",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 2,
+      "pending_subjects": [
+        "[rational_inattention] Rational inattention, and an inattentive permanent income consumer (#1153)",
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)"
+      ]
     }
   },
   "lectures/lq_robust_bewley.md": {
@@ -3118,8 +3153,10 @@
       "synced_at": "2026-07-22",
       "mode": "NEW",
       "tool_version": "0.20.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/lucas_prescott_investment.md": {
@@ -3521,8 +3558,10 @@
       "synced_at": "2026-07-18",
       "mode": "RESYNC",
       "tool_version": "0.17.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)"
+      ]
     }
   },
   "lectures/mccall_persist_trans.md": {
@@ -4136,8 +4175,10 @@
       "synced_at": "2026-08-18",
       "mode": "UPDATE",
       "tool_version": "0.26.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[newton_method] Some updates (#1073)"
+      ]
     }
   },
   "lectures/odu.md": {
@@ -4222,8 +4263,9 @@
       "synced_at": "2026-07-26",
       "mode": "NEW",
       "tool_version": "0.24.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)",
         "[bounded_rationality] Correct, connect, and extend the Bounded Rationality lectures (#1101)"
       ]
     }
@@ -4276,8 +4318,10 @@
       "synced_at": "2026-08-13",
       "mode": "UPDATE",
       "tool_version": "0.25.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)"
+      ]
     }
   },
   "lectures/opt_transport.md": {
@@ -4326,8 +4370,12 @@
       "synced_at": "2026-07-18",
       "mode": "RESYNC",
       "tool_version": "0.17.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 3,
+      "pending_subjects": [
+        "[exponential_families, information_projections, opt_transport, approximation_errors, turbulence_inference, phillips_*] Information Geometry section, optimal-transport links, Phillips connections (#1144)",
+        "Raise the build stack to the shared baseline, pin jax 0.12.1, drop --upgrade from install lines (#1135)",
+        "[information_transfer] Add a lecture on Green's incentives for information transfer (#1119)"
+      ]
     }
   },
   "lectures/optimal_growth_uncertainty.md": {
@@ -4736,8 +4784,10 @@
       "synced_at": "2026-10-12",
       "mode": "UPDATE",
       "tool_version": "0.29.4",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline, pin jax 0.12.1, drop --upgrade from install lines (#1135)"
+      ]
     }
   },
   "lectures/perm_income.md": {
@@ -4876,8 +4926,10 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_credibility.md": {
@@ -4919,8 +4971,11 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 2,
+      "pending_subjects": [
+        "[phillips_escaping_nash, phillips_misspecified, phillips_self_confirming, phillips_priors, phillips_learning] Information-geometry follow-ups (#1147)",
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_credible_policies.md": {
@@ -4953,8 +5008,10 @@
       "synced_at": "2026-07-26",
       "mode": "NEW",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_drifts_volatilities.md": {
@@ -4993,8 +5050,11 @@
       "synced_at": "2026-08-13",
       "mode": "UPDATE",
       "tool_version": "0.25.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 2,
+      "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_escaping_nash.md": {
@@ -5033,8 +5093,12 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 3,
+      "pending_subjects": [
+        "[phillips_escaping_nash, phillips_misspecified, phillips_self_confirming, phillips_priors, phillips_learning] Information-geometry follow-ups (#1147)",
+        "[exponential_families, information_projections, opt_transport, approximation_errors, turbulence_inference, phillips_*] Information Geometry section, optimal-transport links, Phillips connections (#1144)",
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_learning.md": {
@@ -5073,8 +5137,12 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 3,
+      "pending_subjects": [
+        "[phillips_escaping_nash, phillips_misspecified, phillips_self_confirming, phillips_priors, phillips_learning] Information-geometry follow-ups (#1147)",
+        "[exponential_families, information_projections, opt_transport, approximation_errors, turbulence_inference, phillips_*] Information Geometry section, optimal-transport links, Phillips connections (#1144)",
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_lost_conquest.md": {
@@ -5113,8 +5181,10 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_misspecified.md": {
@@ -5153,8 +5223,13 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 4,
+      "pending_subjects": [
+        "[phillips_escaping_nash, phillips_misspecified, phillips_self_confirming, phillips_priors, phillips_learning] Information-geometry follow-ups (#1147)",
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
+        "[bib] Merge the two entries for Lucas and Prescott (1971) (#1113)",
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_priors.md": {
@@ -5193,8 +5268,12 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 3,
+      "pending_subjects": [
+        "[phillips_escaping_nash, phillips_misspecified, phillips_self_confirming, phillips_priors, phillips_learning] Information-geometry follow-ups (#1147)",
+        "[exponential_families, information_projections, opt_transport, approximation_errors, turbulence_inference, phillips_*] Information Geometry section, optimal-transport links, Phillips connections (#1144)",
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_self_confirming.md": {
@@ -5233,8 +5312,13 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 4,
+      "pending_subjects": [
+        "[phillips_escaping_nash, phillips_misspecified, phillips_self_confirming, phillips_priors, phillips_learning] Information-geometry follow-ups (#1147)",
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)",
+        "[bib] Merge the two entries for Lucas and Prescott (1971) (#1113)",
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/phillips_two_stories.md": {
@@ -5273,8 +5357,10 @@
       "synced_at": "2026-07-26",
       "mode": "UPDATE",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/pricing_information.md": {
@@ -5307,8 +5393,10 @@
       "synced_at": "2026-08-07",
       "mode": "NEW",
       "tool_version": "0.25.0",
-      "pending_commits": 1,
+      "pending_commits": 3,
       "pending_subjects": [
+        "[rational_inattention] Rational inattention, and an inattentive permanent income consumer (#1153)",
+        "[information_transfer] Add a lecture on Green's incentives for information transfer (#1119)",
         "[stats_info] Correct the mathematics and add exercises across the Statistics and Information lectures (#1099)"
       ]
     }
@@ -5455,8 +5543,9 @@
       "synced_at": "2026-07-26",
       "mode": "NEW",
       "tool_version": "0.24.0",
-      "pending_commits": 1,
+      "pending_commits": 2,
       "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)",
         "[bounded_rationality] Correct, connect, and extend the Bounded Rationality lectures (#1101)"
       ]
     }
@@ -5616,8 +5705,10 @@
       "synced_at": "2026-09-27",
       "mode": "UPDATE",
       "tool_version": "0.29.3",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[phillips] Correct, connect, and extend the Phillips Curve Tradeoffs lectures (#1105)"
+      ]
     }
   },
   "lectures/rational_learning_re.md": {
@@ -5732,8 +5823,10 @@
       "synced_at": "2026-07-22",
       "mode": "NEW",
       "tool_version": "0.20.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline, pin jax 0.12.1, drop --upgrade from install lines (#1135)"
+      ]
     }
   },
   "lectures/ross_recovery.md": {
@@ -5903,8 +5996,10 @@
       "synced_at": "2026-08-01",
       "mode": "NEW",
       "tool_version": "0.24.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[approximation_errors, specification_tests, turbulence_inference, blackwell_kihlstrom] Add three lectures applying information projections (#1138)"
+      ]
     }
   },
   "lectures/sir_model.md": {
@@ -6374,8 +6469,10 @@
       "synced_at": "2026-10-09",
       "mode": "UPDATE",
       "tool_version": "0.29.3",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[ak2, ak_aiyagari, two_computation] Add figure captions and lw=2 (#1081)"
+      ]
     }
   },
   "lectures/uncertainty_traps.md": {
@@ -6554,8 +6651,10 @@
       "synced_at": "2026-08-05",
       "mode": "UPDATE",
       "tool_version": "0.25.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[information_transfer] Add a lecture on Green's incentives for information transfer (#1119)"
+      ]
     }
   },
   "lectures/var_dmd.md": {
@@ -6693,8 +6792,10 @@
       "synced_at": "2026-07-18",
       "mode": "RESYNC",
       "tool_version": "0.17.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[houthakker_aggregation] Add a lecture on Houthakker's aggregate production function (#1126)"
+      ]
     }
   },
   "lectures/wald_friedman.md": {
@@ -6841,8 +6942,10 @@
       "synced_at": "2026-10-09",
       "mode": "UPDATE",
       "tool_version": "0.29.3",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "[houthakker_aggregation] Add a lecture on Houthakker's aggregate production function (#1126)"
+      ]
     }
   },
   "lectures/zreferences.md": {

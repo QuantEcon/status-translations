@@ -580,7 +580,7 @@
     "translated": true,
     "translation_sha": "93dfab0b154a280a8e03c4d3fefde172b036be53",
     "translation_date": "2026-03-20T17:07:51+11:00",
-    "n_commits": 14,
+    "n_commits": 15,
     "lines_head": 588,
     "prose_lines_head": 141,
     "composition": {
@@ -597,7 +597,7 @@
     "similarity_initial_head": 0.4895,
     "commits_by_tier": {
       "ai-assisted": 5,
-      "ai-sync": 8
+      "ai-sync": 9
     },
     "prose_churn_by_tier": {
       "ai-assisted": 32,
@@ -613,11 +613,11 @@
     "syncs_since_last_human_touch": 0,
     "review_state": "machine-only",
     "source": {
-      "source_sha": "c2589a2b61df5c841753b7a9018fda63ad0711fc",
+      "source_sha": "ad2be6a029a31f073e9058c08b01d16b859dc736",
       "model": "claude-sonnet-5",
-      "synced_at": "2026-08-20",
+      "synced_at": "2026-11-19",
       "mode": "UPDATE",
-      "tool_version": "0.26.0",
+      "tool_version": "0.33.0",
       "pending_commits": 0,
       "pending_subjects": []
     }
@@ -712,8 +712,10 @@
       "synced_at": "2026-08-18",
       "mode": "UPDATE",
       "tool_version": "0.26.0",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline and drop --upgrade from install lines (#663)"
+      ]
     }
   },
   "lectures/pandas_panel.md": {
@@ -759,8 +761,10 @@
       "synced_at": "2026-10-12",
       "mode": "UPDATE",
       "tool_version": "0.29.4",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline and drop --upgrade from install lines (#663)"
+      ]
     }
   },
   "lectures/polars.md": {
@@ -799,8 +803,10 @@
       "synced_at": "2026-10-13",
       "mode": "UPDATE",
       "tool_version": "0.29.4",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline and drop --upgrade from install lines (#663)"
+      ]
     }
   },
   "lectures/python_advanced_features.md": {
@@ -1034,8 +1040,10 @@
       "synced_at": "2026-05-08",
       "mode": "UPDATE",
       "tool_version": "0.14.1",
-      "pending_commits": 0,
-      "pending_subjects": []
+      "pending_commits": 1,
+      "pending_subjects": [
+        "Raise the build stack to the shared baseline and drop --upgrade from install lines (#663)"
+      ]
     }
   },
   "lectures/status.md": {

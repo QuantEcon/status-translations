@@ -1,8 +1,8 @@
 {
   "textstrata": "0.1.0.dev0",
   "config": "lecture-python-programming.zh-cn",
-  "head": "c630f386ed1a7b9f58a2905e949709e5a1c0cb8f",
-  "scanned_at": "2026-11-03T04:27:45+00:00",
+  "head": "aca597a5448420eb222d40a8a0be015f0a169311",
+  "scanned_at": "2026-12-03T04:36:09+00:00",
   "documents": 28,
   "translated": 28,
   "prose_lines": 4383,
@@ -162,6 +162,14 @@
       "overwrote_prose_by_prior_tier": {
         "ai-initial": 10
       }
+    },
+    {
+      "model": "claude-sonnet-5",
+      "tool_version": "0.33.0",
+      "sync_commits": 1,
+      "prose_churn": 0,
+      "prose_char_churn": 0,
+      "overwrote_prose_by_prior_tier": {}
     }
   ],
   "tiers": [
