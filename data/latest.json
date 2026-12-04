@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-03",
+  "generated_at": "2026-12-04",
   "collected_by": "collector v1.2 (collect.py)",
   "routing_fleet": {
-    "auto_merge": 30,
-    "editor": 120,
-    "pct_auto_merge": 20
+    "auto_merge": 31,
+    "editor": 119,
+    "pct_auto_merge": 21
   },
   "routing_note": "review_lanes derive from the verdict event store (data/verdicts.jsonl) keyed on recommendation; wouldAutoMerge is shadow-only and surfaced as confirmation, never as the routing signal",
   "last_sync_note": "last_sync is the newest commit touching a matched lecture file in the edition — edition-local maintenance moves it too, so read it as activity, not sync",
@@ -24,12 +24,12 @@
           "review_state": "active",
           "lectures_translated": 26,
           "freshness": "computed",
-          "stale": 4,
+          "stale": 0,
           "last_sync": {
-            "date": "2026-11-23",
-            "lag": "9 days ago"
+            "date": "2026-12-04",
+            "lag": "today"
           },
-          "drift_prs": 3,
+          "drift_prs": 0,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -39,15 +39,13 @@
             "open": 1,
             "note": "issues open since 2026-04-11"
           },
-          "status": "drifting",
-          "status_label": "Drifting",
+          "status": "healthy",
+          "status_label": "Reference model",
           "review_lanes": {
             "mode": "shadow",
             "verdicts": 19,
             "open_editor": {
-              "count": 1,
-              "median_age_days": 14,
-              "oldest_age_days": 14
+              "count": 0
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -62,12 +60,7 @@
               "agree": 16
             },
             "primary_editor": "HumphreyYang",
-            "in_review_slugs": [
-              "pandas",
-              "pandas_panel",
-              "polars",
-              "scipy"
-            ]
+            "in_review_slugs": []
           },
           "orphans": [],
           "lectures": [
@@ -129,15 +122,15 @@
             },
             {
               "slug": "pandas",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "pandas_panel",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "polars",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "python_advanced_features",
@@ -157,7 +150,7 @@
             },
             {
               "slug": "scipy",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "sympy",
@@ -185,12 +178,12 @@
           "review_state": "active",
           "lectures_translated": 26,
           "freshness": "computed",
-          "stale": 5,
+          "stale": 1,
           "last_sync": {
-            "date": "2026-11-23",
-            "lag": "9 days ago"
+            "date": "2026-12-04",
+            "lag": "today"
           },
-          "drift_prs": 3,
+          "drift_prs": 0,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -206,9 +199,7 @@
             "mode": "shadow",
             "verdicts": 18,
             "open_editor": {
-              "count": 1,
-              "median_age_days": 14,
-              "oldest_age_days": 14
+              "count": 0
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -223,12 +214,7 @@
               "agree": 15
             },
             "primary_editor": "Zahra-khanzadeh",
-            "in_review_slugs": [
-              "pandas",
-              "pandas_panel",
-              "polars",
-              "scipy"
-            ]
+            "in_review_slugs": []
           },
           "orphans": [],
           "lectures": [
@@ -290,15 +276,15 @@
             },
             {
               "slug": "pandas",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "pandas_panel",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "polars",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "python_advanced_features",
@@ -318,7 +304,7 @@
             },
             {
               "slug": "scipy",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "sympy",
@@ -348,8 +334,8 @@
           "freshness": "computed",
           "stale": 4,
           "last_sync": {
-            "date": "2026-11-26",
-            "lag": "6 days ago"
+            "date": "2026-12-04",
+            "lag": "today"
           },
           "drift_prs": 0,
           "drift_approx": true,
@@ -367,17 +353,17 @@
             "mode": "shadow",
             "verdicts": 19,
             "open_editor": {
-              "count": 3,
-              "median_age_days": 30,
+              "count": 1,
+              "median_age_days": 31,
               "oldest_age_days": 31
             },
             "auto_merge_recommended": {
-              "d7": 0,
-              "d30": 0
+              "d7": 1,
+              "d30": 1
             },
             "share": {
-              "auto_merge": 6,
-              "editor": 13
+              "auto_merge": 7,
+              "editor": 12
             },
             "would_auto_merge": {
               "n": 16,
@@ -386,13 +372,8 @@
             "primary_editor": "Honaminto",
             "in_review_slugs": [
               "functions",
-              "numpy",
               "oop_intro",
-              "pandas",
-              "pandas_panel",
-              "polars",
-              "python_oop",
-              "scipy"
+              "python_oop"
             ]
           },
           "orphans": [],
@@ -514,7 +495,7 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "15 days ago"
+            "lag": "16 days ago"
           },
           "drift_prs": 7,
           "drift_approx": true,
@@ -675,7 +656,7 @@
           "stale": 14,
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "54 days ago"
+            "lag": "55 days ago"
           },
           "drift_prs": 14,
           "drift_approx": true,
@@ -694,11 +675,11 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 12,
-              "oldest_age_days": 14
+              "median_age_days": 13,
+              "oldest_age_days": 15
             },
             "auto_merge_recommended": {
-              "d7": 2,
+              "d7": 0,
               "d30": 2
             },
             "share": {
@@ -964,7 +945,7 @@
           "stale": 58,
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "41 days ago"
+            "lag": "42 days ago"
           },
           "drift_prs": 27,
           "drift_approx": true,
@@ -983,8 +964,8 @@
             "verdicts": 73,
             "open_editor": {
               "count": 13,
-              "median_age_days": 21,
-              "oldest_age_days": 39
+              "median_age_days": 22,
+              "oldest_age_days": 40
             },
             "auto_merge_recommended": {
               "d7": 0,
