@@ -1,42 +1,21 @@
 /* Shared chrome + data loading for the status-translations dashboard.
-   Each page defines render(DATA) and calls STDash.boot({page, render}). */
+   Each page defines render(DATA) and calls STDash.boot({page, render}).
+
+   The masthead, tabs, theme switch, freshness badge and the family bar come
+   from the QuantEcon dashboards kit (kit/kit.js, the global QEKit), which the
+   build step vendors into kit/ at a pinned tag. The kit's theme-early.js, in
+   each page's <head>, applies the reader's theme before paint and carries a
+   choice saved under the old "st-theme" key over to the family's key. */
 "use strict";
 
 const STDash = (() => {
-  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = QEKit.esc;
   const gh = (repo) => `https://github.com/QuantEcon/${repo}`;
 
-  /* ---- theme: system by default; explicit choice persisted and applied
-     via data-theme on <html> (an inline head script applies it pre-paint) ---- */
-  const THEME_KEY = "st-theme";
-  const MODES = ["system", "light", "dark"];
-  const modeLabel = { system: "◐ Auto", light: "☀ Light", dark: "☾ Dark" };
-  function currentMode() {
-    let v = null;
-    try { v = localStorage.getItem(THEME_KEY); } catch (e) { /* private mode */ }
-    return MODES.includes(v) ? v : "system";
-  }
-  function applyMode(mode) {
-    const root = document.documentElement;
-    if (mode === "light" || mode === "dark") root.dataset.theme = mode;
-    else delete root.dataset.theme;
-  }
-  function cycleMode() {
-    const next = MODES[(MODES.indexOf(currentMode()) + 1) % MODES.length];
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
-    applyMode(next);
-    return next;
-  }
-
-  /* ---- freshness badge: floored whole days since collection;
-     green ≤ 7, orange > 7, red > 14 (same thresholds as data-lectures) ---- */
-  function freshness(generatedAt) {
-    const days = Math.max(0, Math.floor((Date.now() - Date.parse(generatedAt + "T00:00:00Z")) / 86400000));
-    const cls = days > 14 ? "crit" : days > 7 ? "warn" : "good";
-    const label = days === 0 ? "collected today" : days === 1 ? "collected 1 day ago" : `collected ${days} days ago`;
-    const title = "Data age, floored to whole days — green within 7 days, orange past a week, red past two";
-    return `<span class="freshness ${cls}" title="${title}">${label}</span>`;
-  }
+  /* Freshness thresholds in whole UTC days: green up to 7, orange up to 14,
+     red beyond. They must equal MANIFEST in collector/collect.py, which the
+     hub at dashboards.quantecon.org reads, so both grade an age alike. */
+  const FRESHNESS = { good_days: 7, warn_days: 14 };
 
   const PAGES = [
     { id: "overview", href: "index.html", label: "Overview" },
@@ -45,25 +24,24 @@ const STDash = (() => {
     { id: "projects", href: "projects.html", label: "Projects" },
   ];
 
-  function renderChrome(page, DATA) {
-    const tabs = PAGES.map(p =>
-      `<a href="${p.href}"${p.id === page ? ' class="active" aria-current="page"' : ""}>${p.label}</a>`).join("");
-    document.getElementById("chrome").innerHTML = `
-      <div class="mast">
-        <div class="grow">
-          <p class="eyebrow">QuantEcon · Internationalisation program</p>
-          <h1>Translation progress</h1>
-          <p class="dateline">${DATA
-            ? `Data as of <b>${esc(DATA.generated_at)}</b><span class="sep">·</span>${freshness(DATA.generated_at)}` +
-              `<span class="sep">·</span><a href="data/latest.json">data/latest.json</a>`
-            : "Loading…"}</p>
-        </div>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch colour theme"></button>
-      </div>
-      <nav class="tabs" aria-label="Dashboard pages">${tabs}</nav>`;
-    const btn = document.getElementById("theme-toggle");
-    btn.textContent = modeLabel[currentMode()];
-    btn.addEventListener("click", () => { btn.textContent = modeLabel[cycleMode()]; });
+  /* The chrome is drawn once, before the data arrives; the dateline is then
+     filled in, so the family bar is fetched once per page. */
+  function renderChrome(page) {
+    QEKit.renderChrome(document.getElementById("chrome"), {
+      slug: "translations",          // this dashboard's slug in the hub's dashboards.yml
+      eyebrow: "QuantEcon · Internationalisation program",
+      title: "Translation progress",
+      dateline: "Loading…",
+      tabs: PAGES,
+      current: page,
+    });
+  }
+  function renderDateline(DATA) {
+    document.querySelector("#chrome .dateline").innerHTML = QEKit.dateline({
+      generatedAt: DATA.generated_at,
+      thresholds: FRESHNESS,
+      extra: '<a href="data/latest.json">data/latest.json</a>',
+    });
   }
 
   function footer(DATA, extra) {
@@ -96,11 +74,11 @@ const STDash = (() => {
   }
 
   function boot({ page, render, footExtra }) {
-    renderChrome(page, null);
+    renderChrome(page);
     fetch("data/latest.json?v=" + Date.now())
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(DATA => {
-        renderChrome(page, DATA);
+        renderDateline(DATA);
         render(DATA);
         footer(DATA, footExtra ? footExtra(DATA) : "");
         enableTooltip();
