@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06",
+  "generated_at": "2026-12-07",
   "collected_by": "collector v1.2 (collect.py)",
   "routing_fleet": {
     "auto_merge": 31,
@@ -27,9 +27,9 @@
           "stale": 0,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "2 days ago"
+            "lag": "3 days ago"
           },
-          "drift_prs": 0,
+          "drift_prs": 1,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -181,9 +181,9 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "2 days ago"
+            "lag": "3 days ago"
           },
-          "drift_prs": 0,
+          "drift_prs": 1,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -335,9 +335,9 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "2 days ago"
+            "lag": "3 days ago"
           },
-          "drift_prs": 0,
+          "drift_prs": 1,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -354,8 +354,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 33,
-              "oldest_age_days": 33
+              "median_age_days": 34,
+              "oldest_age_days": 34
             },
             "auto_merge_recommended": {
               "d7": 1,
@@ -495,9 +495,9 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "18 days ago"
+            "lag": "19 days ago"
           },
-          "drift_prs": 7,
+          "drift_prs": 8,
           "drift_approx": true,
           "automation": {
             "wired": false,
@@ -656,9 +656,9 @@
           "stale": 14,
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "57 days ago"
+            "lag": "58 days ago"
           },
-          "drift_prs": 15,
+          "drift_prs": 16,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -675,8 +675,8 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 15,
-              "oldest_age_days": 17
+              "median_age_days": 16,
+              "oldest_age_days": 18
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -945,9 +945,9 @@
           "stale": 58,
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "44 days ago"
+            "lag": "45 days ago"
           },
-          "drift_prs": 27,
+          "drift_prs": 28,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -964,8 +964,8 @@
             "verdicts": 73,
             "open_editor": {
               "count": 13,
-              "median_age_days": 24,
-              "oldest_age_days": 42
+              "median_age_days": 25,
+              "oldest_age_days": 43
             },
             "auto_merge_recommended": {
               "d7": 0,
