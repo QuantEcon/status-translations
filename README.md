@@ -30,6 +30,7 @@ Editorial facts the collector can't compute (series titles, phase labels, review
 ```
 data/
   latest.json         # current snapshot (the dashboard reads this)
+  qe.dashboard.json   # the dashboard's manifest, read by the hub at dashboards.quantecon.org
   history/            # dated snapshots, append-only
   verdicts.jsonl      # review-verdict event store, append-only (one JSON event per line)
   textstrata/         # lifecycle metrics (QuantEcon/textstrata#7): latest/ + dated history/

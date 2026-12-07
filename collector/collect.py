@@ -29,6 +29,27 @@ import subprocess
 import lanes
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# The dashboard's manifest (QuantEcon/dashboards, kit/qe.dashboard.schema.json),
+# written as data/qe.dashboard.json on every run. The hub at
+# dashboards.quantecon.org reads it for this dashboard's freshness badge, and
+# the kit's dateline on these pages uses the same thresholds (site/app.js
+# FRESHNESS, which must agree). Thresholds follow the nightly cadence: green up
+# to 7 days, orange up to 14, red beyond.
+MANIFEST = {
+    "slug": "translations",
+    "title": "Translation progress",
+    "repo": "QuantEcon/status-translations",
+    "visibility": "public",
+    "freshness": {"good_days": 7, "warn_days": 14},
+}
+
+
+def dashboard_manifest(started):
+    """MANIFEST stamped with the run's start. latest.json's generated_at is a
+    date; the manifest's schema requires a full UTC timestamp. Same day."""
+    return {"schema_version": 1, **MANIFEST,
+            "generated_at": started.isoformat().replace("+00:00", "Z")}
 WORK = ROOT / "work"
 ORG = "QuantEcon"
 
@@ -164,7 +185,8 @@ def collect_edition(cfg_src, cfg_ed, src_dest, exclude, stalled_after):
 def main():
     config = json.loads((ROOT / "collector" / "config.json").read_text())
     exclude = set(config["exclude_files"])
-    today = dt.date.today().isoformat()
+    started = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    today = started.date().isoformat()
 
     sources = []
     for cfg_src in config["sources"]:
@@ -214,7 +236,8 @@ def main():
     payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     (ROOT / "data" / "latest.json").write_text(payload)
     (ROOT / "data" / "history" / f"{today}.json").write_text(payload)
-    print(f"wrote data/latest.json + data/history/{today}.json")
+    (ROOT / "data" / "qe.dashboard.json").write_text(json.dumps(dashboard_manifest(started), indent=2) + "\n")
+    print(f"wrote data/latest.json + data/history/{today}.json + data/qe.dashboard.json")
 
 
 if __name__ == "__main__":
