@@ -383,7 +383,9 @@ td.review .review-head { display: block; margin-top: 3px; }
 
 /* ---------- translation projects (projects.html) ----------
    Cards read from the status-projects registry; health reuses .badge,
-   the stage uses the neutral .chip and progress reuses .meter. */
+   the stage uses the neutral .chip and progress reuses .meter. Unused while
+   the page links to the hub instead (R9); kept for the list's return with
+   the projects dashboard's first public export (status-projects#208). */
 .proj-group { margin-top: 26px; }
 .proj-group h3 {
   font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
@@ -410,6 +412,11 @@ td.review .review-head { display: block; margin-top: 3px; }
   display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid var(--border); border-radius: 999px;
   font-size: 10.5px; font-weight: 600; color: var(--ink-3); vertical-align: 1px;
 }
+/* The Projects page's link to the projects dashboard on the hub (R9). */
+.hub-card { max-width: 560px; margin-top: 6px; }
+.hub-card .value { font-size: 20px; }
+.hub-later { margin-top: 14px; }
+
 details.proj-closed { margin-top: 26px; }
 details.proj-closed > summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 10px; }
 
