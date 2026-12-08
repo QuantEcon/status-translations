@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-08",
   "collected_by": "collector v1.2 (collect.py)",
   "routing_fleet": {
     "auto_merge": 31,
@@ -27,7 +27,7 @@
           "stale": 0,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "3 days ago"
+            "lag": "4 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -181,7 +181,7 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "3 days ago"
+            "lag": "4 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -335,7 +335,7 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "3 days ago"
+            "lag": "4 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -354,8 +354,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 34,
-              "oldest_age_days": 34
+              "median_age_days": 35,
+              "oldest_age_days": 35
             },
             "auto_merge_recommended": {
               "d7": 1,
@@ -495,7 +495,7 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "19 days ago"
+            "lag": "20 days ago"
           },
           "drift_prs": 8,
           "drift_approx": true,
@@ -656,7 +656,7 @@
           "stale": 14,
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "58 days ago"
+            "lag": "59 days ago"
           },
           "drift_prs": 16,
           "drift_approx": true,
@@ -675,8 +675,8 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 16,
-              "oldest_age_days": 18
+              "median_age_days": 17,
+              "oldest_age_days": 19
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -945,7 +945,7 @@
           "stale": 58,
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "45 days ago"
+            "lag": "46 days ago"
           },
           "drift_prs": 28,
           "drift_approx": true,
@@ -964,8 +964,8 @@
             "verdicts": 73,
             "open_editor": {
               "count": 13,
-              "median_age_days": 25,
-              "oldest_age_days": 43
+              "median_age_days": 26,
+              "oldest_age_days": 44
             },
             "auto_merge_recommended": {
               "d7": 0,
