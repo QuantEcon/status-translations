@@ -25,6 +25,17 @@ Translation health is two-dimensional: **coverage** (how much of the source seri
 
 Editorial facts the collector can't compute (series titles, phase labels, review-campaign notes, the language pipeline) live in `collector/config.json`. To add a language or series, extend that file.
 
+## The dashboards kit
+
+The masthead, tabs, theme switch, freshness badge and the family bar linking the other QuantEcon dashboards come from the shared kit in [QuantEcon/dashboards](https://github.com/QuantEcon/dashboards/tree/main/kit). The kit is not kept in this repository. All three deploy jobs (in `publish.yml`, `collect.yml` and `textstrata.yml`) run the dashboards build step, `QuantEcon/dashboards/assemble@kit-v1.1.0`, which checks `data/qe.dashboard.json`, copies `site/` and `data/`, and vendors the kit into `kit/` from that same tag. To move to a newer kit, change the tag in all three workflows.
+
+To preview the site locally, assemble it with the same script and serve the result:
+
+```bash
+git clone --depth 1 --branch kit-v1.1.0 https://github.com/QuantEcon/dashboards /tmp/dashboards
+node /tmp/dashboards/assemble/assemble.mjs && python3 -m http.server -d dist
+```
+
 ## Layout
 
 ```
@@ -40,8 +51,8 @@ site/
   rollout.html        # Rollout tracker: per-edition lifecycle steppers
   sync.html           # Sync detail: per-lecture cells + orphan files
   projects.html       # Translation projects, read live from the status-projects registry
-  style.css           # shared design system (light/dark themes)
-  app.js              # shared chrome: nav, freshness badge, theme toggle, data loading
+  style.css           # this dashboard's own styles, after the kit's (light/dark themes)
+  app.js              # shared chrome through the dashboards kit (QEKit), data loading
 collector/
   collect.py          # computes the numbers (git + gh + python stdlib)
   verdicts.py         # captures review-verdict blocks into data/verdicts.jsonl

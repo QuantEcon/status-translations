@@ -56,13 +56,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Assemble site
-        run: |
-          mkdir dist
-          cp site/* dist/
-          cp -r data dist/data
+      # The dashboards build step: checks data/qe.dashboard.json, copies site/
+      # and data/, vendors the kit into kit/ from the same tag, and writes the
+      # _headers file a Worker will read (GitHub Pages ignores it). The inline
+      # allowances cover the pages' inline <script> blocks and style="width"
+      # meters until they move to files (QuantEcon/dashboards, kit/_headers.base).
+      - id: assemble
+        uses: QuantEcon/dashboards/assemble@kit-v1.1.0
+        with:
+          allow-inline-scripts: 'true'
+          allow-inline-styles: 'true'
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ steps.assemble.outputs.out-dir }}
       - id: deployment
         uses: actions/deploy-pages@v4

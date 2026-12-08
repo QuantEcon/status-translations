@@ -138,6 +138,28 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* Where the dashboards kit's base rules (kit/kit.css, loaded before this file)
+   differ from this site's, this block puts this site's back, so adopting the
+   kit changes nothing here but the family bar:
+     - the kit sets tabular figures on the whole page; this site asks for them
+       only in the rules below that need columns of digits to line up;
+     - the kit underlines links in prose; this site, on hover only;
+     - the kit keeps table headings on one line; this site lets them wrap;
+     - the kit gives a badge a border and a muted colour; this site's have
+       neither, and a badge with no state class takes the text colour;
+     - the kit sizes <code> and names its fonts; this site leaves it to the
+       browser;
+     - on a narrow screen the kit wraps the row of tabs; this site keeps one
+       row and wraps the words inside a tab.
+   Delete this block to take the family's look instead. */
+body { font-variant-numeric: normal; }
+.lede a, .h2-sub a, footer a, .notice a, .error-card a { text-decoration: none; }
+.lede a:hover, .h2-sub a:hover, footer a:hover, .notice a:hover, .error-card a:hover { text-decoration: underline; }
+th { white-space: normal; }
+.badge { border: 0; color: inherit; }
+code { font-family: revert; font-size: revert; }
+nav.tabs { flex-wrap: nowrap; }
+
 /* ---------- masthead + nav ---------- */
 header { padding: 44px 0 0; border-bottom: 1px solid var(--hairline); margin-bottom: 24px; }
 .mast { display: flex; align-items: flex-start; gap: 16px; }
