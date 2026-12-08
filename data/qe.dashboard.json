@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "slug": "translations",
+  "title": "Translation progress",
+  "repo": "QuantEcon/status-translations",
+  "visibility": "public",
+  "freshness": {
+    "good_days": 7,
+    "warn_days": 14
+  },
+  "generated_at": "2026-12-08T03:24:34Z"
+}
