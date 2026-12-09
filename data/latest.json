@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-09",
   "collected_by": "collector v1.2 (collect.py)",
   "routing_fleet": {
     "auto_merge": 31,
-    "editor": 119,
+    "editor": 120,
     "pct_auto_merge": 21
   },
   "routing_note": "review_lanes derive from the verdict event store (data/verdicts.jsonl) keyed on recommendation; wouldAutoMerge is shadow-only and surfaced as confirmation, never as the routing signal",
@@ -27,7 +27,7 @@
           "stale": 0,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "4 days ago"
+            "lag": "5 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -181,7 +181,7 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "4 days ago"
+            "lag": "5 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -335,7 +335,7 @@
           "stale": 4,
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "4 days ago"
+            "lag": "5 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -354,8 +354,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 35,
-              "oldest_age_days": 35
+              "median_age_days": 36,
+              "oldest_age_days": 36
             },
             "auto_merge_recommended": {
               "d7": 1,
@@ -495,7 +495,7 @@
           "stale": 1,
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "20 days ago"
+            "lag": "21 days ago"
           },
           "drift_prs": 8,
           "drift_approx": true,
@@ -656,7 +656,7 @@
           "stale": 14,
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "59 days ago"
+            "lag": "60 days ago"
           },
           "drift_prs": 16,
           "drift_approx": true,
@@ -675,8 +675,8 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 17,
-              "oldest_age_days": 19
+              "median_age_days": 18,
+              "oldest_age_days": 20
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -932,7 +932,7 @@
     {
       "repo": "lecture-python.myst",
       "title": "Intermediate Quantitative Economics with Python",
-      "lectures_total": 163,
+      "lectures_total": 164,
       "editions": [
         {
           "lang": "zh-cn",
@@ -945,9 +945,9 @@
           "stale": 58,
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "46 days ago"
+            "lag": "47 days ago"
           },
-          "drift_prs": 28,
+          "drift_prs": 29,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -961,11 +961,11 @@
           "status_label": "Drifting",
           "review_lanes": {
             "mode": "shadow",
-            "verdicts": 73,
+            "verdicts": 74,
             "open_editor": {
-              "count": 13,
-              "median_age_days": 26,
-              "oldest_age_days": 44
+              "count": 14,
+              "median_age_days": 24,
+              "oldest_age_days": 45
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -973,14 +973,15 @@
             },
             "share": {
               "auto_merge": 9,
-              "editor": 64
+              "editor": 65
             },
             "would_auto_merge": {
-              "n": 47,
-              "agree": 47
+              "n": 48,
+              "agree": 48
             },
             "primary_editor": "HumphreyYang",
             "in_review_slugs": [
+              "adam_marcet",
               "ak2",
               "ak_aiyagari",
               "approximation_errors",
@@ -1018,6 +1019,10 @@
           },
           "orphans": [],
           "lectures": [
+            {
+              "slug": "adam_marcet",
+              "state": "missing"
+            },
             {
               "slug": "affine_risk_prices",
               "state": "fresh"
