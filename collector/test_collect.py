@@ -61,6 +61,20 @@ class ReadState(unittest.TestCase):
             self.assertEqual(state["section-count"], "0")
             self.assertEqual(state["reviewed"], "")  # the nested block is not read
 
+    def test_quoted_values_with_trailing_comments(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo = pathlib.Path(d)
+            write_state(repo, "intro", (
+                'source-sha: "a2a37636bb525ddcad0c82f6825bcd3287807c4b" # synced upstream\n'
+                "synced-at: '2026-10-19'\t# single quotes, tab before the comment\n"
+                'model: "a # inside quotes"\n'
+                "mode: UPDATE\t# a tab before the comment\n"))
+            state = collect.read_state(repo, "intro")
+            self.assertEqual(state["source-sha"], "a2a37636bb525ddcad0c82f6825bcd3287807c4b")
+            self.assertEqual(state["synced-at"], "2026-10-19")
+            self.assertEqual(state["model"], "a # inside quotes")
+            self.assertEqual(state["mode"], "UPDATE")
+
     def test_absent_and_symlinked_files_read_as_none(self):
         with tempfile.TemporaryDirectory() as d:
             repo = pathlib.Path(d)

@@ -106,6 +106,8 @@ def last_commit_date(dest, path):
 # runs the runner's stock python3 and installs nothing.
 
 STATE_LINE = re.compile(r"([A-Za-z][\w-]*):[ \t]*(.*?)[ \t]*")
+# A quoted value, with an optional trailing comment after it.
+QUOTED = re.compile(r"""(["'])(.*?)\1(?:[ \t]+#.*)?""")
 # A recorded commit is passed to git only as a hex object name, so a
 # hand-edited value can never be read as an option (as the engine does).
 OBJECT_NAME = re.compile(r"[0-9a-fA-F]{4,64}")
@@ -124,10 +126,11 @@ def read_state(dest, slug):
         if not m:
             continue
         value = m[2]
-        if len(value) >= 2 and value[0] in "\"'" and value[-1] == value[0]:
-            value = value[1:-1]
+        quoted = QUOTED.fullmatch(value)
+        if quoted:
+            value = quoted[2]
         else:
-            value = value.split(" #", 1)[0].rstrip()
+            value = re.split(r"[ \t]#", value, 1)[0].rstrip()
         state[m[1]] = value
     return state
 
