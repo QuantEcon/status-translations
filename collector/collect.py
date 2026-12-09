@@ -20,6 +20,7 @@ computed from public GitHub state:
 - automation: sync-translations-<lang>.yml in the source; review/rebase
               workflows in the edition
 - review:     open issues labelled translation-review in the edition
+              (null when the lookup fails, so the page shows it as unknown)
 
 Requires: git, gh (authenticated — GH_TOKEN in CI), python3.9+.
 Status: v1 — verify a run against a hand audit before enabling the cron
@@ -215,13 +216,16 @@ def merged_prs_since(repo, iso_date):
 
 
 def open_review_issues(repo):
+    """Open translation-review issues in the edition, or None when the
+    lookup fails: the page shows a failed lookup as unknown, never as an
+    empty backlog (status-translations#9)."""
     out = sh("gh", "issue", "list", "-R", f"{ORG}/{repo}", "--state", "open",
              "--label", "translation-review", "--limit", "200",
              "--json", "number", check=False)
     try:
         return len(json.loads(out))
     except (json.JSONDecodeError, TypeError):
-        return 0
+        return None
 
 
 def age_label(date):
