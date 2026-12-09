@@ -44,6 +44,15 @@
           "status_label_healthy": "Calibration seed",
           "review_state": "active",
           "review_note": "scaffold site live 2026-08-06 · 5 calibration seeds in native-speaker review"
+        },
+        {
+          "lang": "ja",
+          "lang_label": "Japanese",
+          "target_repo": "lecture-python-programming.ja",
+          "status_label_healthy": "Translator-reviewed",
+          "automation_note": "sync deferred until every lecture is on main",
+          "review_state": "active",
+          "review_note": "one lecture per PR, reviewed by a translator before merge"
         }
       ]
     },
@@ -145,20 +154,20 @@
       "ref": "fa: RTL proving ground · fr: published 2026-07-17, awaiting native review"
     },
     {
-      "stage": "Glossary review",
-      "cls": "",
-      "langs": [
-        "Japanese · ja"
-      ],
-      "ref": "action-translation #69"
-    },
-    {
       "stage": "Calibration",
       "cls": "",
       "langs": [
         "Malayalam · ml"
       ],
       "ref": "action-translation #189 · 5 seeds in native review"
+    },
+    {
+      "stage": "Translator review",
+      "cls": "",
+      "langs": [
+        "Japanese · ja"
+      ],
+      "ref": "lecture-python-programming.ja · one lecture per PR"
     }
   ]
 }
