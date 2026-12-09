@@ -43,8 +43,9 @@ const STDash = (() => {
      continue-on-error: a green run and a fresh snapshot don't show that
      capture ran. verdicts.py records its last run in data/verdicts-capture.json
      and collect.py copies it into latest.json. The badge ages from the last
-     run that listed every edition's pull requests, so a capture that fails
-     quietly, or lists some editions but not others, turns it orange. */
+     run in which every read succeeded (each edition's pull requests, their
+     comments and edit histories), so a capture that fails quietly, or only
+     in part, turns it orange. */
   function verdictBadge(DATA) {
     const vc = DATA.verdict_capture;
     if (!vc || !vc.last_complete_run) {
@@ -52,9 +53,10 @@ const STDash = (() => {
     }
     const days = QEKit.daysSince(vc.last_complete_run);
     const label = days === 0 ? "verdicts captured today" : days === 1 ? "verdicts captured 1 day ago" : `verdicts captured ${days} days ago`;
-    const tip = `Age of the last verdict capture that listed every edition's pull requests, in whole UTC days: ` +
+    const tip = `Age of the last verdict capture in which every read succeeded, in whole UTC days: ` +
       `green up to ${FRESHNESS.good_days}, orange up to ${FRESHNESS.warn_days}, red beyond. ` +
-      `Last run ${QEKit.dateOf(vc.last_run)}: ${vc.repos_listed} of ${vc.repos} editions listed, ${vc.new_events} new events.`;
+      `Last run ${QEKit.dateOf(vc.last_run)}: ${vc.repos_listed} of ${vc.repos} editions listed, ` +
+      `${vc.failed_reads} failed reads, ${vc.new_events} new events.`;
     return `<span class="freshness ${days === null ? "crit" : QEKit.freshnessClass(days, FRESHNESS)}" title="${esc(tip)}">${label}</span>`;
   }
   function renderDateline(DATA) {
