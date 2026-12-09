@@ -34,14 +34,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # written as data/qe.dashboard.json on every run. The hub at
 # dashboards.quantecon.org reads it for this dashboard's freshness badge, and
 # the kit's dateline on these pages uses the same thresholds (site/app.js
-# FRESHNESS, which must agree). Thresholds follow the nightly cadence: green up
-# to 7 days, orange up to 14, red beyond.
+# FRESHNESS, which must agree). Thresholds follow the family's rule for a
+# nightly collector: green up to 2 days, orange up to 7, red beyond, so two
+# missed nights turn the badge orange.
 MANIFEST = {
     "slug": "translations",
     "title": "Translation progress",
     "repo": "QuantEcon/status-translations",
     "visibility": "public",
-    "freshness": {"good_days": 7, "warn_days": 14},
+    "freshness": {"good_days": 2, "warn_days": 7},
 }
 
 
@@ -50,6 +51,16 @@ def dashboard_manifest(started):
     date; the manifest's schema requires a full UTC timestamp. Same day."""
     return {"schema_version": 1, **MANIFEST,
             "generated_at": started.isoformat().replace("+00:00", "Z")}
+
+def verdict_capture():
+    """The verdict capture's own record of its last run, written by
+    verdicts.py, or None before its first recorded run. The page ages the
+    verdict store from it: the capture step runs with continue-on-error, so a
+    fresh snapshot doesn't show that capture ran."""
+    path = ROOT / "data" / "verdicts-capture.json"
+    return json.loads(path.read_text()) if path.exists() else None
+
+
 WORK = ROOT / "work"
 ORG = "QuantEcon"
 
@@ -232,6 +243,7 @@ def main():
                           + "; coverage = files present in both source and edition"),
         "sources": sources,
         "pipeline": config["pipeline"],
+        "verdict_capture": verdict_capture(),
     }
     payload = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     (ROOT / "data" / "latest.json").write_text(payload)
