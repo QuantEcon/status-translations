@@ -33,8 +33,8 @@
           "target_repo": "lecture-python-programming.fr",
           "site": "https://quantecon.github.io/lecture-python-programming.fr/",
           "status_label_healthy": "Published pilot",
-          "review_state": "pending",
-          "review_note": "site live 2026-07-17 · seed awaiting native review"
+          "review_state": "active",
+          "review_note": "site live 2026-07-17 · native-speaker review under way, one lecture per pull request"
         },
         {
           "lang": "ml",
@@ -151,7 +151,7 @@
         "Farsi · fa",
         "French · fr"
       ],
-      "ref": "fa: RTL proving ground · fr: published 2026-07-17, awaiting native review"
+      "ref": "fa: RTL proving ground · fr: published 2026-07-17, native-speaker review under way"
     },
     {
       "stage": "Review rounds",
