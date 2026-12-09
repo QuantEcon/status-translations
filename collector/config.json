@@ -33,17 +33,26 @@
           "target_repo": "lecture-python-programming.fr",
           "site": "https://quantecon.github.io/lecture-python-programming.fr/",
           "status_label_healthy": "Published pilot",
-          "review_state": "pending",
-          "review_note": "site live 2026-07-17 · seed awaiting native review"
+          "review_state": "active",
+          "review_note": "site live 2026-07-17 · native-speaker review under way, one lecture per pull request"
         },
         {
           "lang": "ml",
           "lang_label": "Malayalam",
           "target_repo": "lecture-python-programming.ml",
           "site": "https://quantecon.github.io/lecture-python-programming.ml/",
-          "status_label_healthy": "Calibration seed",
+          "status_label_healthy": "Editor-reviewed",
           "review_state": "active",
-          "review_note": "scaffold site live 2026-08-06 · 5 calibration seeds in native-speaker review"
+          "review_note": "one lecture per PR, reviewed by the editor before merge"
+        },
+        {
+          "lang": "ja",
+          "lang_label": "Japanese",
+          "target_repo": "lecture-python-programming.ja",
+          "status_label_healthy": "Translator-reviewed",
+          "automation_note": "sync deferred until every lecture is on main",
+          "review_state": "active",
+          "review_note": "one lecture per PR, reviewed by a translator before merge"
         }
       ]
     },
@@ -142,23 +151,23 @@
         "Farsi · fa",
         "French · fr"
       ],
-      "ref": "fa: RTL proving ground · fr: published 2026-07-17, awaiting native review"
+      "ref": "fa: RTL proving ground · fr: published 2026-07-17, native-speaker review under way"
     },
     {
-      "stage": "Glossary review",
-      "cls": "",
-      "langs": [
-        "Japanese · ja"
-      ],
-      "ref": "action-translation #69"
-    },
-    {
-      "stage": "Calibration",
+      "stage": "Review rounds",
       "cls": "",
       "langs": [
         "Malayalam · ml"
       ],
-      "ref": "action-translation #189 · 5 seeds in native review"
+      "ref": "lecture-python-programming.ml · one lecture per PR"
+    },
+    {
+      "stage": "Translator review",
+      "cls": "",
+      "langs": [
+        "Japanese · ja"
+      ],
+      "ref": "lecture-python-programming.ja · one lecture per PR"
     }
   ]
 }
