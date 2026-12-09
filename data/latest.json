@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "generated_at": "2026-12-09",
-  "collected_by": "collector v1.2 (collect.py)",
+  "collected_by": "collector v1.3 (collect.py)",
   "routing_fleet": {
     "auto_merge": 31,
     "editor": 120,
@@ -9,6 +9,7 @@
   },
   "routing_note": "review_lanes derive from the verdict event store (data/verdicts.jsonl) keyed on recommendation; wouldAutoMerge is shadow-only and surfaced as confirmation, never as the routing signal",
   "last_sync_note": "last_sync is the newest commit touching a matched lecture file in the edition — edition-local maintenance moves it too, so read it as activity, not sync",
+  "stale_rule": "a lecture with a .translate/state file is stale when the English file has changed since the commit the state file records (reason: source), or when its ## section count differs from the English (reason: sections); a lecture without one is stale when the English file's last commit is newer than the edition's (reason: dates)",
   "counting_rule": "lectures/*.md in the source repo, excluding README/status; coverage = files present in both source and edition",
   "sources": [
     {
@@ -24,7 +25,8 @@
           "review_state": "active",
           "lectures_translated": 26,
           "freshness": "computed",
-          "stale": 0,
+          "stale": 1,
+          "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
             "lag": "5 days ago"
@@ -39,8 +41,8 @@
             "open": 1,
             "note": "issues open since 2026-04-11"
           },
-          "status": "healthy",
-          "status_label": "Reference model",
+          "status": "drifting",
+          "status_label": "Drifting",
           "review_lanes": {
             "mode": "shadow",
             "verdicts": 19,
@@ -134,7 +136,8 @@
             },
             {
               "slug": "python_advanced_features",
-              "state": "fresh"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "python_by_example",
@@ -179,6 +182,7 @@
           "lectures_translated": 26,
           "freshness": "computed",
           "stale": 1,
+          "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
             "lag": "5 days ago"
@@ -220,7 +224,7 @@
           "lectures": [
             {
               "slug": "about_py",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "autodiff",
@@ -288,7 +292,8 @@
             },
             {
               "slug": "python_advanced_features",
-              "state": "fresh"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "python_by_example",
@@ -329,10 +334,11 @@
           "lang_label": "French",
           "target_repo": "lecture-python-programming.fr",
           "site": "https://quantecon.github.io/lecture-python-programming.fr/",
-          "review_state": "pending",
+          "review_state": "active",
           "lectures_translated": 26,
           "freshness": "computed",
-          "stale": 4,
+          "stale": 3,
+          "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
             "lag": "5 days ago"
@@ -345,7 +351,7 @@
           },
           "review": {
             "open": 0,
-            "note": "site live 2026-07-17 · seed awaiting native review"
+            "note": "site live 2026-07-17 · native-speaker review under way, one lecture per pull request"
           },
           "status": "drifting",
           "status_label": "Drifting",
@@ -354,8 +360,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 36,
-              "oldest_age_days": 36
+              "median_age_days": 37,
+              "oldest_age_days": 37
             },
             "auto_merge_recommended": {
               "d7": 1,
@@ -392,7 +398,8 @@
             },
             {
               "slug": "functions",
-              "state": "fresh"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "getting_started",
@@ -412,7 +419,7 @@
             },
             {
               "slug": "names",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "need_for_speed",
@@ -432,7 +439,8 @@
             },
             {
               "slug": "oop_intro",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "pandas",
@@ -452,7 +460,7 @@
             },
             {
               "slug": "python_by_example",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "python_essentials",
@@ -460,7 +468,8 @@
             },
             {
               "slug": "python_oop",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "scipy",
@@ -493,6 +502,13 @@
           "lectures_translated": 6,
           "freshness": "computed",
           "stale": 1,
+          "no_state_file": [
+            "functions",
+            "matplotlib",
+            "numpy",
+            "pandas",
+            "python_by_example"
+          ],
           "last_sync": {
             "date": "2026-11-17",
             "lag": "21 days ago"
@@ -505,7 +521,7 @@
           },
           "review": {
             "open": 0,
-            "note": "scaffold site live 2026-08-06 · 5 calibration seeds in native-speaker review"
+            "note": "one lecture per PR, reviewed by the editor before merge"
           },
           "status": "drifting",
           "status_label": "Drifting",
@@ -590,7 +606,8 @@
             },
             {
               "slug": "pandas",
-              "state": "stale"
+              "state": "stale",
+              "reason": "dates"
             },
             {
               "slug": "pandas_panel",
@@ -637,6 +654,161 @@
               "state": "missing"
             }
           ]
+        },
+        {
+          "lang": "ja",
+          "lang_label": "Japanese",
+          "target_repo": "lecture-python-programming.ja",
+          "site": null,
+          "review_state": "active",
+          "lectures_translated": 0,
+          "freshness": "computed",
+          "stale": 0,
+          "no_state_file": [],
+          "last_sync": {
+            "date": null,
+            "lag": "never"
+          },
+          "drift_prs": null,
+          "drift_approx": true,
+          "automation": {
+            "wired": false,
+            "parts": "sync deferred until every lecture is on main"
+          },
+          "review": {
+            "open": 0,
+            "note": "one lecture per PR, reviewed by a translator before merge"
+          },
+          "status": "drifting",
+          "status_label": "Drifting",
+          "review_lanes": {
+            "mode": "off",
+            "verdicts": 0,
+            "open_editor": {
+              "count": 0
+            },
+            "auto_merge_recommended": {
+              "d7": 0,
+              "d30": 0
+            },
+            "share": {
+              "auto_merge": 0,
+              "editor": 0
+            },
+            "would_auto_merge": {
+              "n": 0,
+              "agree": 0
+            },
+            "primary_editor": null,
+            "in_review_slugs": []
+          },
+          "orphans": [],
+          "lectures": [
+            {
+              "slug": "about_py",
+              "state": "missing"
+            },
+            {
+              "slug": "autodiff",
+              "state": "missing"
+            },
+            {
+              "slug": "debugging",
+              "state": "missing"
+            },
+            {
+              "slug": "functions",
+              "state": "missing"
+            },
+            {
+              "slug": "getting_started",
+              "state": "missing"
+            },
+            {
+              "slug": "intro",
+              "state": "missing"
+            },
+            {
+              "slug": "jax_intro",
+              "state": "missing"
+            },
+            {
+              "slug": "matplotlib",
+              "state": "missing"
+            },
+            {
+              "slug": "names",
+              "state": "missing"
+            },
+            {
+              "slug": "need_for_speed",
+              "state": "missing"
+            },
+            {
+              "slug": "numba",
+              "state": "missing"
+            },
+            {
+              "slug": "numpy",
+              "state": "missing"
+            },
+            {
+              "slug": "numpy_vs_numba_vs_jax",
+              "state": "missing"
+            },
+            {
+              "slug": "oop_intro",
+              "state": "missing"
+            },
+            {
+              "slug": "pandas",
+              "state": "missing"
+            },
+            {
+              "slug": "pandas_panel",
+              "state": "missing"
+            },
+            {
+              "slug": "polars",
+              "state": "missing"
+            },
+            {
+              "slug": "python_advanced_features",
+              "state": "missing"
+            },
+            {
+              "slug": "python_by_example",
+              "state": "missing"
+            },
+            {
+              "slug": "python_essentials",
+              "state": "missing"
+            },
+            {
+              "slug": "python_oop",
+              "state": "missing"
+            },
+            {
+              "slug": "scipy",
+              "state": "missing"
+            },
+            {
+              "slug": "sympy",
+              "state": "missing"
+            },
+            {
+              "slug": "troubleshooting",
+              "state": "missing"
+            },
+            {
+              "slug": "workspace",
+              "state": "missing"
+            },
+            {
+              "slug": "writing_good_code",
+              "state": "missing"
+            }
+          ]
         }
       ]
     },
@@ -653,10 +825,11 @@
           "review_state": "complete",
           "lectures_translated": 52,
           "freshness": "computed",
-          "stale": 14,
+          "stale": 13,
+          "no_state_file": [],
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "60 days ago"
+            "lag": "61 days ago"
           },
           "drift_prs": 16,
           "drift_approx": true,
@@ -743,7 +916,8 @@
             },
             {
               "slug": "cons_smooth",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "eigen_I",
@@ -759,11 +933,12 @@
             },
             {
               "slug": "fitting_distributions",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "french_rev",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "geom_series",
@@ -775,19 +950,22 @@
             },
             {
               "slug": "heavy_tails",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "inequality",
-              "state": "stale"
+              "state": "fresh"
             },
             {
               "slug": "inflation_history",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "input_output",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "intro",
@@ -795,7 +973,8 @@
             },
             {
               "slug": "intro_supply_demand",
-              "state": "fresh"
+              "state": "stale",
+              "reason": "sections"
             },
             {
               "slug": "laffer_adaptive",
@@ -811,7 +990,8 @@
             },
             {
               "slug": "lln_clt_intro",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "long_run_growth",
@@ -827,11 +1007,13 @@
             },
             {
               "slug": "markov_chains_II",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "mle_intro",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "mobility",
@@ -855,11 +1037,13 @@
             },
             {
               "slug": "networks",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "observed_distributions",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "olg",
@@ -895,11 +1079,13 @@
             },
             {
               "slug": "supply_demand_heterogeneity",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "supply_demand_multiple_goods",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "tax_smooth",
@@ -943,9 +1129,10 @@
           "lectures_translated": 149,
           "freshness": "computed",
           "stale": 58,
+          "no_state_file": [],
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "47 days ago"
+            "lag": "48 days ago"
           },
           "drift_prs": 29,
           "drift_approx": true,
@@ -1037,11 +1224,13 @@
             },
             {
               "slug": "ak2",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "ak_aiyagari",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "approximation_errors",
@@ -1057,7 +1246,8 @@
             },
             {
               "slug": "back_prop",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "bayes_nonconj",
@@ -1065,11 +1255,13 @@
             },
             {
               "slug": "blackwell_kihlstrom",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "bounded_rationality",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "career",
@@ -1097,11 +1289,13 @@
             },
             {
               "slug": "cross_product_trick",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "divergence_measures",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "eig_circulant",
@@ -1113,11 +1307,13 @@
             },
             {
               "slug": "exchange_rate_learning",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "exchangeable",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "exponential_families",
@@ -1129,7 +1325,8 @@
             },
             {
               "slug": "gallant_tauchen",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "ge_arrow",
@@ -1137,7 +1334,8 @@
             },
             {
               "slug": "genetic_classifier",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "hansen_singleton_1982",
@@ -1145,7 +1343,8 @@
             },
             {
               "slug": "hansen_singleton_1983",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "harrison_kreps",
@@ -1185,7 +1384,8 @@
             },
             {
               "slug": "imp_sample",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "inattentive_permanent_income",
@@ -1193,7 +1393,8 @@
             },
             {
               "slug": "information_market_equilibrium",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "information_projections",
@@ -1221,7 +1422,8 @@
             },
             {
               "slug": "kalman",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "kalman_2",
@@ -1233,7 +1435,8 @@
             },
             {
               "slug": "kesten_processes",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "lagrangian_lqdp",
@@ -1245,23 +1448,28 @@
             },
             {
               "slug": "learning_approximation",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "likelihood_bayes",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "likelihood_ratio_process",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "likelihood_ratio_process_2",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "likelihood_var",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "linear_algebra",
@@ -1289,7 +1497,8 @@
             },
             {
               "slug": "lq_mean_field_games",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "lq_mean_field_games_extensions",
@@ -1297,7 +1506,8 @@
             },
             {
               "slug": "lq_permanent_income",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "lq_robust_bewley",
@@ -1313,7 +1523,8 @@
             },
             {
               "slug": "ls_learning",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "lucas_prescott_investment",
@@ -1325,11 +1536,13 @@
             },
             {
               "slug": "marimon_mcgrattan_sargent",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "market_diffusion",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "markov_asset",
@@ -1353,7 +1566,8 @@
             },
             {
               "slug": "mccall_model_with_separation",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "mccall_persist_trans",
@@ -1373,7 +1587,8 @@
             },
             {
               "slug": "merging_of_opinions",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "misspecified_recovery",
@@ -1381,7 +1596,8 @@
             },
             {
               "slug": "mix_model",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "mle",
@@ -1401,11 +1617,13 @@
             },
             {
               "slug": "navy_captain",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "newton_method",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "odu",
@@ -1413,15 +1631,18 @@
             },
             {
               "slug": "olg_adaptive_money",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "ols",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "opt_transport",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "optimal_growth_uncertainty",
@@ -1457,7 +1678,8 @@
             },
             {
               "slug": "pandas_panel",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "perm_income",
@@ -1469,19 +1691,23 @@
             },
             {
               "slug": "phillips_adaptive",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_credibility",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_credible_policies",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_drifts_volatilities",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_drifts_volatilities_2",
@@ -1489,19 +1715,23 @@
             },
             {
               "slug": "phillips_escaping_nash",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_learning",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_lost_conquest",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_misspecified",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_policy_evaluation",
@@ -1509,19 +1739,23 @@
             },
             {
               "slug": "phillips_priors",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_self_confirming",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_two_stories",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "pricing_information",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "prob_matrix",
@@ -1533,7 +1767,8 @@
             },
             {
               "slug": "prospects_bounded_rationality",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "qr_decomp",
@@ -1549,7 +1784,8 @@
             },
             {
               "slug": "rational_expectations",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "rational_inattention",
@@ -1565,7 +1801,8 @@
             },
             {
               "slug": "robust_permanent_income",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "ross_recovery",
@@ -1581,7 +1818,8 @@
             },
             {
               "slug": "sargent_surico",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "sir_model",
@@ -1601,7 +1839,8 @@
             },
             {
               "slug": "survival_recursive_preferences",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "svd_intro",
@@ -1629,7 +1868,8 @@
             },
             {
               "slug": "two_computation",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "uncertainty_traps",
@@ -1645,7 +1885,8 @@
             },
             {
               "slug": "util_rand_resp",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "var_dmd",
@@ -1657,19 +1898,23 @@
             },
             {
               "slug": "von_neumann_model",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "wald_friedman",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "wald_friedman_2",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "wealth_dynamics",
-              "state": "stale"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "zreferences",
@@ -1748,23 +1993,31 @@
         "Farsi · fa",
         "French · fr"
       ],
-      "ref": "fa: RTL proving ground · fr: published 2026-07-17, awaiting native review"
+      "ref": "fa: RTL proving ground · fr: published 2026-07-17, native-speaker review under way"
     },
     {
-      "stage": "Glossary review",
-      "cls": "",
-      "langs": [
-        "Japanese · ja"
-      ],
-      "ref": "action-translation #69"
-    },
-    {
-      "stage": "Calibration",
+      "stage": "Review rounds",
       "cls": "",
       "langs": [
         "Malayalam · ml"
       ],
-      "ref": "action-translation #189 · 5 seeds in native review"
+      "ref": "lecture-python-programming.ml · one lecture per PR"
+    },
+    {
+      "stage": "Translator review",
+      "cls": "",
+      "langs": [
+        "Japanese · ja"
+      ],
+      "ref": "lecture-python-programming.ja · one lecture per PR"
     }
-  ]
+  ],
+  "verdict_capture": {
+    "last_run": "2026-12-09T09:54:10Z",
+    "repos": 7,
+    "repos_listed": 7,
+    "failed_reads": 0,
+    "new_events": 0,
+    "last_complete_run": "2026-12-09T09:54:10Z"
+  }
 }

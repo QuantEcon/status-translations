@@ -5,8 +5,8 @@
   "repo": "QuantEcon/status-translations",
   "visibility": "public",
   "freshness": {
-    "good_days": 7,
-    "warn_days": 14
+    "good_days": 2,
+    "warn_days": 7
   },
-  "generated_at": "2026-12-09T03:29:23Z"
+  "generated_at": "2026-12-09T09:54:10Z"
 }
