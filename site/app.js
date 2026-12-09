@@ -12,10 +12,13 @@ const STDash = (() => {
   const esc = QEKit.esc;
   const gh = (repo) => `https://github.com/QuantEcon/${repo}`;
 
-  /* Freshness thresholds in whole UTC days: green up to 7, orange up to 14,
-     red beyond. They must equal MANIFEST in collector/collect.py, which the
-     hub at dashboards.quantecon.org reads, so both grade an age alike. */
-  const FRESHNESS = { good_days: 7, warn_days: 14 };
+  /* Freshness thresholds in whole UTC days: green up to 2, orange up to 7,
+     red beyond, the family's rule for a nightly collector, so a badge turns
+     orange after two missed nights rather than a week. They must equal
+     MANIFEST in collector/collect.py, which the hub at
+     dashboards.quantecon.org reads, so both grade an age alike. The verdict
+     capture badge uses the same thresholds: it runs in the same nightly job. */
+  const FRESHNESS = { good_days: 2, warn_days: 7 };
 
   const PAGES = [
     { id: "overview", href: "index.html", label: "Overview" },
@@ -36,11 +39,31 @@ const STDash = (() => {
       current: page,
     });
   }
+  /* The verdict store has its own age, because its capture step runs with
+     continue-on-error: a green run and a fresh snapshot don't show that
+     capture ran. verdicts.py records its last run in data/verdicts-capture.json
+     and collect.py copies it into latest.json. The badge ages from the last
+     run in which every read succeeded (each edition's pull requests, their
+     comments and edit histories), so a capture that fails quietly, or only
+     in part, turns it orange. */
+  function verdictBadge(DATA) {
+    const vc = DATA.verdict_capture;
+    if (!vc || !vc.last_complete_run) {
+      return '<span class="freshness warn" title="No complete verdict capture has been recorded yet.">verdict capture not recorded</span>';
+    }
+    const days = QEKit.daysSince(vc.last_complete_run);
+    const label = days === 0 ? "verdicts captured today" : days === 1 ? "verdicts captured 1 day ago" : `verdicts captured ${days} days ago`;
+    const tip = `Age of the last verdict capture in which every read succeeded, in whole UTC days: ` +
+      `green up to ${FRESHNESS.good_days}, orange up to ${FRESHNESS.warn_days}, red beyond. ` +
+      `Last run ${QEKit.dateOf(vc.last_run)}: ${vc.repos_listed} of ${vc.repos} editions listed, ` +
+      `${vc.failed_reads} failed reads, ${vc.new_events} new events.`;
+    return `<span class="freshness ${days === null ? "crit" : QEKit.freshnessClass(days, FRESHNESS)}" title="${esc(tip)}">${label}</span>`;
+  }
   function renderDateline(DATA) {
     document.querySelector("#chrome .dateline").innerHTML = QEKit.dateline({
       generatedAt: DATA.generated_at,
       thresholds: FRESHNESS,
-      extra: '<a href="data/latest.json">data/latest.json</a>',
+      extra: verdictBadge(DATA) + '<span class="sep">·</span><a href="data/latest.json">data/latest.json</a>',
     });
   }
 
@@ -75,7 +98,9 @@ const STDash = (() => {
 
   function boot({ page, render, footExtra }) {
     renderChrome(page);
-    fetch("data/latest.json?v=" + Date.now())
+    // "no-cache" revalidates with the server on every load, so the page never
+    // shows a stale copy, but an unchanged file comes back as a 304.
+    fetch("data/latest.json", { cache: "no-cache" })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then(DATA => {
         renderDateline(DATA);

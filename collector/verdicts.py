@@ -44,6 +44,7 @@ import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "verdicts.jsonl"
+META = ROOT / "data" / "verdicts-capture.json"
 ORG = "QuantEcon"
 
 VERDICT_BLOCK = re.compile(r"<!-- translation-review-verdict\s*(\{.*?\})\s*-->", re.S)
@@ -54,8 +55,17 @@ EDITS_QUERY = """query($id:ID!){ node(id:$id) { ... on IssueComment {
   userContentEdits(first:50){ totalCount nodes { editedAt diff } } } } }"""
 
 
+# Reads that failed this run: pull request listings, comment pages and edit
+# histories. Each caller reads a failure as "nothing there", so the run
+# record counts them, and a run with any is not complete.
+FAILED_READS = 0
+
+
 def sh(*cmd, check=True):
+    global FAILED_READS
     res = subprocess.run(cmd, check=check, capture_output=True, text=True)
+    if res.returncode != 0:
+        FAILED_READS += 1
     return res.stdout
 
 
@@ -154,11 +164,15 @@ def main():
                 seen.add(event_key(json.loads(line)))
 
     fresh = []
+    listed = 0
     for repo in repos:
-        prs = json.loads(sh(
+        # A failed listing prints nothing on stdout; an empty one prints "[]".
+        out = sh(
             "gh", "pr", "list", "-R", f"{ORG}/{repo}", "--state", "all",
             "--limit", "300", "--search", f"updated:>={since}",
-            "--json", "number,state", check=False) or "[]")
+            "--json", "number,state", check=False)
+        listed += bool(out.strip())
+        prs = json.loads(out or "[]")
         n_before = len(fresh)
         for pr in prs:
             for ev in capture_pr(repo, pr, today):
@@ -175,6 +189,33 @@ def main():
         for ev in fresh:
             f.write(json.dumps(ev, ensure_ascii=False) + "\n")
     print(f"appended {len(fresh)} events to data/verdicts.jsonl")
+    record_run(len(repos), listed, FAILED_READS, len(fresh))
+
+
+def record_run(repos, listed, failed_reads, new_events):
+    """Write data/verdicts-capture.json, which collect.py copies into
+    latest.json for the page's verdict-capture badge. A failed read leaves no
+    trace in the store (a failed listing reads as no pull requests, a failed
+    comment page as no comments), and this step runs with continue-on-error,
+    so the store's own dates can't show a capture that stopped working.
+    last_complete_run moves only when every read succeeded, listings,
+    comments and edit histories alike; otherwise it keeps the previous run's
+    value and the badge ages."""
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    now = now.isoformat().replace("+00:00", "Z")
+    previous = json.loads(META.read_text()) if META.exists() else {}
+    record = {
+        "last_run": now,
+        "repos": repos,
+        "repos_listed": listed,
+        "failed_reads": failed_reads,
+        "new_events": new_events,
+        "last_complete_run": (now if listed == repos and failed_reads == 0
+                              else previous.get("last_complete_run")),
+    }
+    META.write_text(json.dumps(record, indent=2) + "\n")
+    print(f"listed {listed} of {repos} editions, {failed_reads} failed reads; "
+          "wrote data/verdicts-capture.json")
 
 
 if __name__ == "__main__":
