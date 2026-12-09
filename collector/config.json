@@ -41,9 +41,9 @@
           "lang_label": "Malayalam",
           "target_repo": "lecture-python-programming.ml",
           "site": "https://quantecon.github.io/lecture-python-programming.ml/",
-          "status_label_healthy": "Calibration seed",
+          "status_label_healthy": "Editor-reviewed",
           "review_state": "active",
-          "review_note": "scaffold site live 2026-08-06 · 5 calibration seeds in native-speaker review"
+          "review_note": "one lecture per PR, reviewed by the editor before merge"
         },
         {
           "lang": "ja",
@@ -154,12 +154,12 @@
       "ref": "fa: RTL proving ground · fr: published 2026-07-17, awaiting native review"
     },
     {
-      "stage": "Calibration",
+      "stage": "Review rounds",
       "cls": "",
       "langs": [
         "Malayalam · ml"
       ],
-      "ref": "action-translation #189 · 5 seeds in native review"
+      "ref": "lecture-python-programming.ml · one lecture per PR"
     },
     {
       "stage": "Translator review",
