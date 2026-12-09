@@ -13,7 +13,7 @@ Translation health is two-dimensional: **coverage** (how much of the source seri
 - coverage (lectures translated / total, with per-lecture detail)
 - last sync and upstream drift (source PRs merged since)
 - automation wiring (sync / AI review / rebase workflows)
-- human-review backlog (`translation-review` issues)
+- human review: the routing lanes derived from review verdicts, and the backlog of open `translation-review` issues, which predates verdicts
 - a synthesised status (healthy / drifting / stalled / planned), plus the language-expansion pipeline
 
 ## How it works
