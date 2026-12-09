@@ -47,7 +47,7 @@ const STDash = (() => {
   function footer(DATA, extra) {
     document.getElementById("foot").innerHTML = `
       ${extra || ""}
-      <p><b>How this page works.</b> Static HTML on GitHub Pages reading <a href="data/latest.json">data/latest.json</a>; a nightly collector compares each source repo with its editions (file coverage, per-file last-commit dates, sync activity, workflow wiring, review labels) and appends dated snapshots to <b>data/history/</b>. ${esc(DATA.collected_by)}.</p>
+      <p><b>How this page works.</b> Static HTML on GitHub Pages reading <a href="data/latest.json">data/latest.json</a>; a nightly collector compares each source repo with its editions (file coverage, per-lecture state files or last-commit dates, sync activity, workflow wiring, review labels) and appends dated snapshots to <b>data/history/</b>. ${esc(DATA.collected_by)}.</p>
       <p><b>Counting rule.</b> ${esc(DATA.counting_rule)}</p>
       <p>Engine: <a href="https://github.com/QuantEcon/action-translation">action-translation</a> · dashboard source: <a href="https://github.com/QuantEcon/status-translations">status-translations</a> · program docs: QuantEcon/project-translation</p>`;
   }
