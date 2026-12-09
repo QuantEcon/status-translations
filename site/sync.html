@@ -33,13 +33,17 @@ const stateWord = {
   stale: "Translated · source changed since last sync",
   missing: "Not yet translated",
 };
+/* a stale lecture's reason, where it needs its own words */
+const reasonWord = {
+  sections: "Translated · its ## sections differ from the source",
+};
 
 function render(DATA) {
   const activeSources = DATA.sources.filter(s => !s.phase);
 
   const strips = `<section aria-label="Per-lecture detail">
     <h2>Lecture-level sync state</h2>
-    <p class="h2-sub">Each cell is one lecture in the English source series, computed nightly from per-file last-commit dates. Green: translated and current. Amber: translated, but the source lecture changed since the edition's copy last moved — it needs a re-sync. Grey: not yet translated. A ring marks a lecture touched by an open editor-routed PR (the audit dimension, from the verdict-derived review lanes). Hover a cell for the lecture.</p>
+    <p class="h2-sub">Each cell is one lecture in the English source series, computed nightly from the edition's <code>.translate/state</code> record of the English commit each lecture was last synced from, or from per-file last-commit dates for a lecture without one. Green: translated and current. Amber: translated, but the source lecture changed since its last sync, or its sections no longer match the source — it needs a re-sync. Grey: not yet translated. A ring marks a lecture touched by an open editor-routed PR (the audit dimension, from the verdict-derived review lanes). Hover a cell for the lecture.</p>
     <div class="strip-groups">${activeSources.map(s => {
       const inner = s.editions.map(e => {
         /* audit dimension: lectures touched by an open editor-routed PR
@@ -49,7 +53,7 @@ function render(DATA) {
         const inReview = new Set((e.review_lanes && e.review_lanes.in_review_slugs) || []);
         const cells = (e.lectures || []).map(c => {
           const rev = inReview.has(c.slug);
-          const tip = `<b>${esc(c.slug)}</b><br>${stateWord[c.state]}` +
+          const tip = `<b>${esc(c.slug)}</b><br>${(c.state === "stale" && reasonWord[c.reason]) || stateWord[c.state]}` +
             (rev ? `<br>In editor-routed review` : "") +
             `<br><span class="dim">${esc(s.repo)} → ${esc(e.lang)}</span>`;
           return `<span class="cell ${c.state === "missing" ? "" : c.state}${rev ? " in-review" : ""}" data-tip="${esc(tip)}"></span>`;
@@ -102,8 +106,10 @@ function render(DATA) {
 STDash.boot({
   page: "sync",
   render,
-  footExtra: (DATA) => DATA.last_sync_note
-    ? `<p><b>Activity date.</b> ${STDash.esc(DATA.last_sync_note)}.</p>` : "",
+  footExtra: (DATA) => (DATA.stale_rule
+    ? `<p><b>Stale.</b> ${STDash.esc(DATA.stale_rule)}.</p>` : "")
+    + (DATA.last_sync_note
+    ? `<p><b>Activity date.</b> ${STDash.esc(DATA.last_sync_note)}.</p>` : ""),
 });
 </script>
 </body>

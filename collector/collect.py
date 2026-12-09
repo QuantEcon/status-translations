@@ -6,7 +6,13 @@ data/latest.json plus a dated snapshot in data/history/. All facts are
 computed from public GitHub state:
 
 - coverage:   lectures/*.md present in both source and edition
-- staleness:  per-file last-commit date, source vs edition
+- staleness:  from the edition's .translate/state/<file>.md.yml where the
+              lecture has one: stale when the English file's content changed
+              since the commit the state file records (source-sha), as
+              `translate status` decides, or when the translation's `##`
+              section count differs from the English. A lecture without a
+              state file keeps the older rule: stale when the English file's
+              last commit is newer than the edition's.
 - last sync:  most recent commit touching lectures/ in the edition
 - drift:      merged PRs in the source since the edition's last sync
               (all merged PRs, not only lecture-touching — an over-count,
@@ -24,6 +30,7 @@ collector/config.json; this script computes the numbers.
 import datetime as dt
 import json
 import pathlib
+import re
 import subprocess
 
 import lanes
@@ -100,6 +107,99 @@ def last_commit_date(dest, path):
     return dt.datetime.fromisoformat(out) if out else None
 
 
+# ---- per-lecture state files (status-translations#20, #21) ----
+#
+# action-translation writes .translate/state/<file>.md.yml in each edition
+# (src/cli/translate-state.ts). The file is flat YAML: source-sha (the English
+# commit the translation was last synced from), synced-at, model, mode,
+# section-count and tool-version, plus any keys an editor adds. Only top-level
+# scalars are read here, so no YAML library is needed: the collect workflow
+# runs the runner's stock python3 and installs nothing.
+
+STATE_LINE = re.compile(r"([A-Za-z][\w-]*):[ \t]*(.*?)[ \t]*")
+# A quoted value, with an optional trailing comment after it.
+QUOTED = re.compile(r"""(["'])(.*?)\1(?:[ \t]+#.*)?""")
+# A recorded commit is passed to git only as a hex object name, so a
+# hand-edited value can never be read as an option (as the engine does).
+OBJECT_NAME = re.compile(r"[0-9a-fA-F]{4,64}")
+
+
+def read_state(dest, slug):
+    """The top-level `key: value` pairs of the edition's state file for a
+    lecture, or None when it has none. Indented lines (nested blocks) and
+    comments are skipped; quotes around a value are removed."""
+    path = dest / ".translate" / "state" / f"{slug}.md.yml"
+    if path.is_symlink() or not path.is_file():
+        return None
+    state = {}
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = STATE_LINE.fullmatch(line)
+        if not m:
+            continue
+        value = m[2]
+        quoted = QUOTED.fullmatch(value)
+        if quoted:
+            value = quoted[2]
+        else:
+            value = re.split(r"[ \t]#", value, 1)[0].rstrip()
+        state[m[1]] = value
+    return state
+
+
+def blob_at(dest, rev, path):
+    """The blob id of `path` at commit `rev`, or None when git cannot say:
+    the commit is not in the clone, the id is not a commit, or the file is
+    absent there. Trees are in a blobless clone, so nothing is downloaded."""
+    out = sh("git", "rev-parse", "--verify", "--quiet", f"{rev}^{{commit}}:{path}",
+             cwd=dest, check=False)
+    return out or None
+
+
+def section_count(path):
+    """`##` sections as action-translation counts them (MystParser):
+    level-2 headings after the front matter. None when the file is absent."""
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").split("\n")
+    except (FileNotFoundError, IsADirectoryError):
+        return None
+    start = 0
+    if lines and lines[0] == "---":
+        start = next((i + 1 for i in range(1, len(lines)) if lines[i] == "---"), 0)
+    return sum(1 for line in lines[start:] if re.match(r"##[ \t]+\S", line))
+
+
+def state_staleness(src_dest, tgt_dest, slug, state):
+    """Why a lecture that has a state file is stale, or None when current.
+
+    "source": the English file's content at HEAD differs from its content at
+    the state's source-sha. This is what `translate status` asks git
+    (fileChangedSince): content decides, so a recorded merge commit that did
+    not touch the file reads as current. When git cannot tell (no usable
+    source-sha, a commit the clone lacks, or a file the commit does not have,
+    as after a rename) the lecture is stale, as in the engine.
+    "sections": the English is unchanged since source-sha, but the
+    translation's `##` section count differs from the English's (a dropped or
+    extra heading, which a sha comparison cannot see).
+    """
+    path = f"lectures/{slug}.md"
+    sha = state.get("source-sha", "")
+    recorded = blob_at(src_dest, sha, path) if OBJECT_NAME.fullmatch(sha) else None
+    if recorded is None or recorded != blob_at(src_dest, "HEAD", path):
+        return "source"
+    if section_count(src_dest / path) != section_count(tgt_dest / path):
+        return "sections"
+    return None
+
+
+def date_staleness(src_dest, tgt_dest, slug):
+    """The rule for a lecture without a state file: "dates" when the English
+    file's last commit is newer than the edition's, else None."""
+    path = f"lectures/{slug}.md"
+    s_date = last_commit_date(src_dest, path)
+    t_date = last_commit_date(tgt_dest, path)
+    return "dates" if s_date and t_date and s_date > t_date else None
+
+
 def has_workflow(dest, name):
     return (WORK / dest / ".github" / "workflows" / name).exists()
 
@@ -138,15 +238,24 @@ def collect_edition(cfg_src, cfg_ed, src_dest, exclude, stalled_after):
     src_slugs = lecture_slugs(src_dest, exclude)
     tgt_slugs = set(lecture_slugs(tgt_dest, exclude))
 
-    lectures, stale = [], 0
+    # Each translated lecture is measured from its state file when the edition
+    # has one, and by last-commit dates otherwise (an edition with no
+    # .translate/state/ is measured wholly by dates, as before). A lecture
+    # counts as translated when the edition has its file: a state file
+    # without its lecture adds nothing.
+    lectures, stale, no_state_file = [], 0, []
     for slug in src_slugs:
         if slug not in tgt_slugs:
             lectures.append({"slug": slug, "state": "missing"})
             continue
-        s_date = last_commit_date(src_dest, f"lectures/{slug}.md")
-        t_date = last_commit_date(tgt_dest, f"lectures/{slug}.md")
-        if s_date and t_date and s_date > t_date:
-            lectures.append({"slug": slug, "state": "stale"})
+        state = read_state(tgt_dest, slug)
+        if state is not None:
+            reason = state_staleness(src_dest, tgt_dest, slug, state)
+        else:
+            no_state_file.append(slug)
+            reason = date_staleness(src_dest, tgt_dest, slug)
+        if reason:
+            lectures.append({"slug": slug, "state": "stale", "reason": reason})
             stale += 1
         else:
             lectures.append({"slug": slug, "state": "fresh"})
@@ -181,6 +290,9 @@ def collect_edition(cfg_src, cfg_ed, src_dest, exclude, stalled_after):
         "site": cfg_ed.get("site"),
         "review_state": cfg_ed.get("review_state", "pending"),
         "lectures_translated": translated, "freshness": "computed", "stale": stale,
+        # Translated lectures measured by dates because the edition has no
+        # state file for them (additive; empty once every one has a record).
+        "no_state_file": no_state_file,
         "last_sync": {"date": last_sync.date().isoformat() if last_sync else None,
                       "lag": age_label(last_sync) if last_sync else "never"},
         "drift_prs": drift, "drift_approx": True,
@@ -229,7 +341,7 @@ def main():
         # computed data — the breaking change the bump belongs to.
         "schema_version": 2,
         "generated_at": today,
-        "collected_by": "collector v1.2 (collect.py)",
+        "collected_by": "collector v1.3 (collect.py)",
         "routing_fleet": fleet,
         "routing_note": ("review_lanes derive from the verdict event store "
                          "(data/verdicts.jsonl) keyed on recommendation; "
@@ -238,6 +350,14 @@ def main():
         "last_sync_note": ("last_sync is the newest commit touching a matched "
                            "lecture file in the edition — edition-local maintenance "
                            "moves it too, so read it as activity, not sync"),
+        # v1.3 (additive): how "stale" is decided, and each stale lecture's
+        # "reason" (source | sections | dates).
+        "stale_rule": ("a lecture with a .translate/state file is stale when the "
+                       "English file has changed since the commit the state "
+                       "file records (reason: source), or when its ## section "
+                       "count differs from the English (reason: sections); a "
+                       "lecture without one is stale when the English file's "
+                       "last commit is newer than the edition's (reason: dates)"),
         "counting_rule": ("lectures/*.md in the source repo, excluding "
                           + "/".join(sorted(exclude))
                           + "; coverage = files present in both source and edition"),
