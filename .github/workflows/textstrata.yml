@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -99,8 +99,24 @@ jobs:
         with:
           allow-inline-scripts: 'true'
           allow-inline-styles: 'true'
+      # About one Pages deploy in four fails on GitHub's side
+      # (QuantEcon/status-projects#271). Each attempt uploads under its own
+      # name, so "Re-run failed jobs" works: a re-run no longer finds two
+      # artifacts with one name. A failed deploy is also retried once in the
+      # same job after a minute, so an unattended run usually recovers alone.
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: ${{ steps.assemble.outputs.out-dir }}
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
