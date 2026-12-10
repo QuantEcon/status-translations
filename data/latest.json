@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-09",
+  "generated_at": "2026-12-10",
   "collected_by": "collector v1.3 (collect.py)",
   "routing_fleet": {
     "auto_merge": 31,
@@ -29,7 +29,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "5 days ago"
+            "lag": "6 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -185,7 +185,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "5 days ago"
+            "lag": "6 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -341,7 +341,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "5 days ago"
+            "lag": "6 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -511,7 +511,7 @@
           ],
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "21 days ago"
+            "lag": "22 days ago"
           },
           "drift_prs": 8,
           "drift_approx": true,
@@ -848,8 +848,8 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 18,
-              "oldest_age_days": 20
+              "median_age_days": 19,
+              "oldest_age_days": 21
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -1151,8 +1151,8 @@
             "verdicts": 74,
             "open_editor": {
               "count": 14,
-              "median_age_days": 24,
-              "oldest_age_days": 45
+              "median_age_days": 25,
+              "oldest_age_days": 46
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -2013,11 +2013,11 @@
     }
   ],
   "verdict_capture": {
-    "last_run": "2026-12-09T09:54:10Z",
+    "last_run": "2026-12-10T03:30:02Z",
     "repos": 7,
     "repos_listed": 7,
     "failed_reads": 0,
     "new_events": 0,
-    "last_complete_run": "2026-12-09T09:54:10Z"
+    "last_complete_run": "2026-12-10T03:30:02Z"
   }
 }
