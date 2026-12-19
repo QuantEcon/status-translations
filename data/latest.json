@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18",
+  "generated_at": "2026-12-19",
   "collected_by": "collector v1.3 (collect.py)",
   "routing_fleet": {
     "auto_merge": 31,
@@ -29,7 +29,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "14 days ago"
+            "lag": "15 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -184,7 +184,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "14 days ago"
+            "lag": "15 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -339,7 +339,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "14 days ago"
+            "lag": "15 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -358,8 +358,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 45,
-              "oldest_age_days": 45
+              "median_age_days": 46,
+              "oldest_age_days": 46
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -509,7 +509,7 @@
           ],
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "30 days ago"
+            "lag": "31 days ago"
           },
           "drift_prs": 8,
           "drift_approx": true,
@@ -827,7 +827,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-10-09",
-            "lag": "69 days ago"
+            "lag": "70 days ago"
           },
           "drift_prs": 16,
           "drift_approx": true,
@@ -846,8 +846,8 @@
             "verdicts": 21,
             "open_editor": {
               "count": 2,
-              "median_age_days": 27,
-              "oldest_age_days": 29
+              "median_age_days": 28,
+              "oldest_age_days": 30
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -1130,7 +1130,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-10-22",
-            "lag": "56 days ago"
+            "lag": "57 days ago"
           },
           "drift_prs": 31,
           "drift_approx": true,
@@ -1149,8 +1149,8 @@
             "verdicts": 76,
             "open_editor": {
               "count": 16,
-              "median_age_days": 29,
-              "oldest_age_days": 54
+              "median_age_days": 30,
+              "oldest_age_days": 55
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -2018,11 +2018,11 @@
     }
   ],
   "verdict_capture": {
-    "last_run": "2026-12-18T03:22:45Z",
+    "last_run": "2026-12-19T03:21:46Z",
     "repos": 7,
     "repos_listed": 7,
     "failed_reads": 0,
     "new_events": 0,
-    "last_complete_run": "2026-12-18T03:22:45Z"
+    "last_complete_run": "2026-12-19T03:21:46Z"
   }
 }
