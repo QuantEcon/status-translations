@@ -27,12 +27,12 @@ Editorial facts the collector can't compute (series titles, phase labels, review
 
 ## The dashboards kit
 
-The masthead, tabs, theme switch, freshness badge and the family bar linking the other QuantEcon dashboards come from the shared kit in [QuantEcon/dashboards](https://github.com/QuantEcon/dashboards/tree/main/kit). The kit is not kept in this repository. All three deploy jobs (in `publish.yml`, `collect.yml` and `textstrata.yml`) run the dashboards build step, `QuantEcon/dashboards/assemble@kit-v1.1.0`, which checks `data/qe.dashboard.json`, copies `site/` and `data/`, vendors the kit into `kit/` from that same tag, publishes the manifest at the site root, and writes the `_headers` file the Worker applies. To move to a newer kit, change the tag in all three workflows.
+The masthead, tabs, theme switch, freshness badge and the family bar linking the other QuantEcon dashboards come from the shared kit in [QuantEcon/dashboards](https://github.com/QuantEcon/dashboards/tree/main/kit). The kit is not kept in this repository. All three deploy jobs (in `publish.yml`, `collect.yml` and `textstrata.yml`) run the dashboards build step, `QuantEcon/dashboards/assemble@kit-v1.1.1`, which checks `data/qe.dashboard.json`, copies `site/` and `data/`, vendors the kit into `kit/` from that same tag, publishes the manifest at the site root, and writes the `_headers` file the Worker applies. To move to a newer kit, change the tag in all three workflows.
 
 To preview the site locally, assemble it with the same script and the same two inputs the workflows pass, then serve the result with wrangler, which applies `_headers` as the Worker does:
 
 ```bash
-git clone --depth 1 --branch kit-v1.1.0 https://github.com/QuantEcon/dashboards /tmp/dashboards
+git clone --depth 1 --branch kit-v1.1.1 https://github.com/QuantEcon/dashboards /tmp/dashboards
 ASSEMBLE_ALLOW_INLINE_SCRIPTS=true ASSEMBLE_ALLOW_INLINE_STYLES=true node /tmp/dashboards/assemble/assemble.mjs
 npx wrangler@4.171.0 dev --assets dist --compatibility-date 2026-09-01
 ```

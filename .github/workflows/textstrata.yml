@@ -103,7 +103,7 @@ jobs:
       # The dashboards build step, as in collect.yml and publish.yml: this job
       # deploys the whole site, so it must vendor the kit and write _headers too.
       - id: assemble
-        uses: QuantEcon/dashboards/assemble@kit-v1.1.0
+        uses: QuantEcon/dashboards/assemble@kit-v1.1.1
         with:
           allow-inline-scripts: 'true'
           allow-inline-styles: 'true'

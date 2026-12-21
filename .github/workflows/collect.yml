@@ -72,7 +72,7 @@ jobs:
       # legend swatches) until they move to files (QuantEcon/dashboards,
       # kit/_headers.base).
       - id: assemble
-        uses: QuantEcon/dashboards/assemble@kit-v1.1.0
+        uses: QuantEcon/dashboards/assemble@kit-v1.1.1
         with:
           allow-inline-scripts: 'true'
           allow-inline-styles: 'true'
