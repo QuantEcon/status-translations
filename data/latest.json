@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-23",
   "collected_by": "collector v1.3 (collect.py)",
   "routing_fleet": {
-    "auto_merge": 31,
-    "editor": 122,
-    "pct_auto_merge": 20
+    "auto_merge": 32,
+    "editor": 121,
+    "pct_auto_merge": 21
   },
   "routing_note": "review_lanes derive from the verdict event store (data/verdicts.jsonl) keyed on recommendation; wouldAutoMerge is shadow-only and surfaced as confirmation, never as the routing signal",
   "last_sync_note": "last_sync is the newest commit touching a matched lecture file in the edition — edition-local maintenance moves it too, so read it as activity, not sync",
@@ -29,7 +29,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "18 days ago"
+            "lag": "19 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -184,7 +184,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "18 days ago"
+            "lag": "19 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -339,7 +339,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "18 days ago"
+            "lag": "19 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -358,8 +358,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 49,
-              "oldest_age_days": 49
+              "median_age_days": 50,
+              "oldest_age_days": 50
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -509,7 +509,7 @@
           ],
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "34 days ago"
+            "lag": "35 days ago"
           },
           "drift_prs": 8,
           "drift_approx": true,
@@ -821,15 +821,15 @@
           "target_repo": "lecture-intro.zh-cn",
           "site": "https://quantecon.github.io/lecture-intro.zh-cn/",
           "review_state": "complete",
-          "lectures_translated": 52,
+          "lectures_translated": 53,
           "freshness": "computed",
-          "stale": 13,
+          "stale": 9,
           "no_state_file": [],
           "last_sync": {
-            "date": "2026-10-09",
-            "lag": "73 days ago"
+            "date": "2026-12-22",
+            "lag": "today"
           },
-          "drift_prs": 16,
+          "drift_prs": 1,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -845,30 +845,22 @@
             "mode": "shadow",
             "verdicts": 21,
             "open_editor": {
-              "count": 2,
-              "median_age_days": 31,
-              "oldest_age_days": 33
+              "count": 0
             },
             "auto_merge_recommended": {
-              "d7": 0,
-              "d30": 2
+              "d7": 1,
+              "d30": 3
             },
             "share": {
-              "auto_merge": 4,
-              "editor": 17
+              "auto_merge": 5,
+              "editor": 16
             },
             "would_auto_merge": {
               "n": 18,
               "agree": 18
             },
             "primary_editor": "HumphreyYang",
-            "in_review_slugs": [
-              "bivariate_dist",
-              "fitting_distributions",
-              "heavy_tails",
-              "inflation_history",
-              "observed_distributions"
-            ]
+            "in_review_slugs": []
           },
           "orphans": [],
           "lectures": [
@@ -886,7 +878,7 @@
             },
             {
               "slug": "bivariate_dist",
-              "state": "missing"
+              "state": "fresh"
             },
             {
               "slug": "business_cycle",
@@ -931,8 +923,7 @@
             },
             {
               "slug": "fitting_distributions",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "french_rev",
@@ -948,8 +939,7 @@
             },
             {
               "slug": "heavy_tails",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "inequality",
@@ -957,8 +947,7 @@
             },
             {
               "slug": "inflation_history",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "input_output",
@@ -1040,8 +1029,7 @@
             },
             {
               "slug": "observed_distributions",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "olg",
@@ -1124,15 +1112,15 @@
           "target_repo": "lecture-python.zh-cn",
           "site": "https://quantecon.github.io/lecture-python.zh-cn/",
           "review_state": "stalled",
-          "lectures_translated": 149,
+          "lectures_translated": 152,
           "freshness": "computed",
-          "stale": 59,
+          "stale": 50,
           "no_state_file": [],
           "last_sync": {
-            "date": "2026-10-22",
-            "lag": "60 days ago"
+            "date": "2026-12-23",
+            "lag": "today"
           },
-          "drift_prs": 31,
+          "drift_prs": 0,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -1148,9 +1136,9 @@
             "mode": "shadow",
             "verdicts": 76,
             "open_editor": {
-              "count": 16,
-              "median_age_days": 33,
-              "oldest_age_days": 58
+              "count": 14,
+              "median_age_days": 32,
+              "oldest_age_days": 44
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -1171,7 +1159,6 @@
               "ak_aiyagari",
               "approximation_errors",
               "back_prop",
-              "bounded_rationality",
               "exchange_rate_learning",
               "exponential_families",
               "gallant_tauchen",
@@ -1184,15 +1171,14 @@
               "information_transfer",
               "kesten_processes",
               "learning_approximation",
-              "lq_mean_field_games_extensions",
               "lq_permanent_income",
               "lucas_prescott_search",
-              "marimon_mcgrattan_sargent",
               "newton_method",
-              "olg_adaptive_money",
               "opt_transport",
               "pandas_panel",
-              "prospects_bounded_rationality",
+              "phillips_escaping_nash",
+              "phillips_learning",
+              "phillips_priors",
               "ramsey_projection",
               "rational_inattention",
               "robust_permanent_income",
@@ -1427,8 +1413,7 @@
             },
             {
               "slug": "kalman",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "kalman_2",
@@ -1507,7 +1492,7 @@
             },
             {
               "slug": "lq_mean_field_games_extensions",
-              "state": "missing"
+              "state": "fresh"
             },
             {
               "slug": "lq_permanent_income",
@@ -1528,8 +1513,7 @@
             },
             {
               "slug": "ls_learning",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "lucas_prescott_investment",
@@ -1541,8 +1525,7 @@
             },
             {
               "slug": "marimon_mcgrattan_sargent",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "market_diffusion",
@@ -1636,8 +1619,7 @@
             },
             {
               "slug": "olg_adaptive_money",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "ols",
@@ -1696,8 +1678,7 @@
             },
             {
               "slug": "phillips_adaptive",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "phillips_credibility",
@@ -1706,8 +1687,7 @@
             },
             {
               "slug": "phillips_credible_policies",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "phillips_drifts_volatilities",
@@ -1716,7 +1696,7 @@
             },
             {
               "slug": "phillips_drifts_volatilities_2",
-              "state": "missing"
+              "state": "fresh"
             },
             {
               "slug": "phillips_escaping_nash",
@@ -1730,8 +1710,7 @@
             },
             {
               "slug": "phillips_lost_conquest",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "phillips_misspecified",
@@ -1740,7 +1719,8 @@
             },
             {
               "slug": "phillips_policy_evaluation",
-              "state": "missing"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "phillips_priors",
@@ -1754,8 +1734,7 @@
             },
             {
               "slug": "phillips_two_stories",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "pricing_information",
@@ -1772,8 +1751,7 @@
             },
             {
               "slug": "prospects_bounded_rationality",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "qr_decomp",
@@ -1789,8 +1767,7 @@
             },
             {
               "slug": "rational_expectations",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "rational_inattention",
@@ -2018,11 +1995,11 @@
     }
   ],
   "verdict_capture": {
-    "last_run": "2026-12-22T03:22:51Z",
+    "last_run": "2026-12-23T03:23:49Z",
     "repos": 7,
     "repos_listed": 7,
     "failed_reads": 0,
-    "new_events": 0,
-    "last_complete_run": "2026-12-22T03:22:51Z"
+    "new_events": 22,
+    "last_complete_run": "2026-12-23T03:23:49Z"
   }
 }
