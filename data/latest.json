@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "collected_by": "collector v1.3 (collect.py)",
   "routing_fleet": {
     "auto_merge": 32,
@@ -29,7 +29,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "19 days ago"
+            "lag": "20 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -184,7 +184,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "19 days ago"
+            "lag": "20 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -339,7 +339,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "19 days ago"
+            "lag": "20 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -358,8 +358,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 50,
-              "oldest_age_days": 50
+              "median_age_days": 51,
+              "oldest_age_days": 51
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -509,7 +509,7 @@
           ],
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "35 days ago"
+            "lag": "36 days ago"
           },
           "drift_prs": 8,
           "drift_approx": true,
@@ -827,7 +827,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-22",
-            "lag": "today"
+            "lag": "1 day ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -1114,10 +1114,10 @@
           "review_state": "stalled",
           "lectures_translated": 152,
           "freshness": "computed",
-          "stale": 50,
+          "stale": 41,
           "no_state_file": [],
           "last_sync": {
-            "date": "2026-12-23",
+            "date": "2026-12-24",
             "lag": "today"
           },
           "drift_prs": 0,
@@ -1138,7 +1138,7 @@
             "open_editor": {
               "count": 14,
               "median_age_days": 32,
-              "oldest_age_days": 44
+              "oldest_age_days": 45
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -1159,6 +1159,8 @@
               "ak_aiyagari",
               "approximation_errors",
               "back_prop",
+              "blackwell_kihlstrom",
+              "divergence_measures",
               "exchange_rate_learning",
               "exponential_families",
               "gallant_tauchen",
@@ -1167,10 +1169,12 @@
               "houthakker_aggregation",
               "inattentive_permanent_income",
               "info_projection",
+              "information_market_equilibrium",
               "information_projections",
               "information_transfer",
               "kesten_processes",
               "learning_approximation",
+              "likelihood_ratio_process",
               "lq_permanent_income",
               "lucas_prescott_search",
               "newton_method",
@@ -1179,6 +1183,7 @@
               "phillips_escaping_nash",
               "phillips_learning",
               "phillips_priors",
+              "pricing_information",
               "ramsey_projection",
               "rational_inattention",
               "robust_permanent_income",
@@ -1298,8 +1303,7 @@
             },
             {
               "slug": "exchangeable",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "exponential_families",
@@ -1371,8 +1375,7 @@
             },
             {
               "slug": "imp_sample",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "inattentive_permanent_income",
@@ -1443,8 +1446,7 @@
             },
             {
               "slug": "likelihood_bayes",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "likelihood_ratio_process",
@@ -1529,8 +1531,7 @@
             },
             {
               "slug": "market_diffusion",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "markov_asset",
@@ -1575,8 +1576,7 @@
             },
             {
               "slug": "merging_of_opinions",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "misspecified_recovery",
@@ -1605,8 +1605,7 @@
             },
             {
               "slug": "navy_captain",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "newton_method",
@@ -1821,8 +1820,7 @@
             },
             {
               "slug": "survival_recursive_preferences",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "svd_intro",
@@ -1885,13 +1883,11 @@
             },
             {
               "slug": "wald_friedman",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "wald_friedman_2",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "wealth_dynamics",
@@ -1995,11 +1991,11 @@
     }
   ],
   "verdict_capture": {
-    "last_run": "2026-12-23T03:23:49Z",
+    "last_run": "2026-12-24T03:24:18Z",
     "repos": 7,
     "repos_listed": 7,
     "failed_reads": 0,
-    "new_events": 22,
-    "last_complete_run": "2026-12-23T03:23:49Z"
+    "new_events": 10,
+    "last_complete_run": "2026-12-24T03:24:18Z"
   }
 }
