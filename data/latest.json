@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-30",
+  "generated_at": "2026-12-31",
   "collected_by": "collector v1.3 (collect.py)",
   "routing_fleet": {
     "auto_merge": 32,
-    "editor": 121,
+    "editor": 122,
     "pct_auto_merge": 21
   },
   "routing_note": "review_lanes derive from the verdict event store (data/verdicts.jsonl) keyed on recommendation; wouldAutoMerge is shadow-only and surfaced as confirmation, never as the routing signal",
@@ -29,7 +29,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "26 days ago"
+            "lag": "27 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -184,7 +184,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "26 days ago"
+            "lag": "27 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -339,7 +339,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "26 days ago"
+            "lag": "27 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -358,8 +358,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 57,
-              "oldest_age_days": 57
+              "median_age_days": 58,
+              "oldest_age_days": 58
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -509,7 +509,7 @@
           ],
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "42 days ago"
+            "lag": "43 days ago"
           },
           "drift_prs": 8,
           "drift_approx": true,
@@ -827,7 +827,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-22",
-            "lag": "7 days ago"
+            "lag": "8 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -1114,13 +1114,13 @@
           "review_state": "stalled",
           "lectures_translated": 152,
           "freshness": "computed",
-          "stale": 41,
+          "stale": 42,
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-24",
-            "lag": "6 days ago"
+            "lag": "7 days ago"
           },
-          "drift_prs": 0,
+          "drift_prs": 1,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -1134,11 +1134,11 @@
           "status_label": "Drifting",
           "review_lanes": {
             "mode": "shadow",
-            "verdicts": 76,
+            "verdicts": 77,
             "open_editor": {
-              "count": 14,
+              "count": 15,
               "median_age_days": 38,
-              "oldest_age_days": 51
+              "oldest_age_days": 52
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -1146,11 +1146,11 @@
             },
             "share": {
               "auto_merge": 9,
-              "editor": 67
+              "editor": 68
             },
             "would_auto_merge": {
-              "n": 50,
-              "agree": 50
+              "n": 51,
+              "agree": 51
             },
             "primary_editor": "HumphreyYang",
             "in_review_slugs": [
@@ -1177,6 +1177,7 @@
               "likelihood_ratio_process",
               "lq_permanent_income",
               "lucas_prescott_search",
+              "morris_learn",
               "newton_method",
               "opt_transport",
               "pandas_panel",
@@ -1593,7 +1594,8 @@
             },
             {
               "slug": "morris_learn",
-              "state": "fresh"
+              "state": "stale",
+              "reason": "source"
             },
             {
               "slug": "multi_hyper",
@@ -1991,11 +1993,11 @@
     }
   ],
   "verdict_capture": {
-    "last_run": "2026-12-30T03:24:56Z",
+    "last_run": "2026-12-31T03:24:47Z",
     "repos": 7,
     "repos_listed": 7,
     "failed_reads": 0,
-    "new_events": 0,
-    "last_complete_run": "2026-12-30T03:24:56Z"
+    "new_events": 1,
+    "last_complete_run": "2026-12-31T03:24:47Z"
   }
 }
