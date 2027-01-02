@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-01",
+  "generated_at": "2027-01-02",
   "collected_by": "collector v1.3 (collect.py)",
   "routing_fleet": {
     "auto_merge": 32,
-    "editor": 122,
+    "editor": 124,
     "pct_auto_merge": 21
   },
   "routing_note": "review_lanes derive from the verdict event store (data/verdicts.jsonl) keyed on recommendation; wouldAutoMerge is shadow-only and surfaced as confirmation, never as the routing signal",
@@ -29,7 +29,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "28 days ago"
+            "lag": "29 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -184,7 +184,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "28 days ago"
+            "lag": "29 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -339,7 +339,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-04",
-            "lag": "28 days ago"
+            "lag": "29 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -358,8 +358,8 @@
             "verdicts": 19,
             "open_editor": {
               "count": 1,
-              "median_age_days": 59,
-              "oldest_age_days": 59
+              "median_age_days": 60,
+              "oldest_age_days": 60
             },
             "auto_merge_recommended": {
               "d7": 0,
@@ -509,7 +509,7 @@
           ],
           "last_sync": {
             "date": "2026-11-17",
-            "lag": "44 days ago"
+            "lag": "45 days ago"
           },
           "drift_prs": 8,
           "drift_approx": true,
@@ -827,7 +827,7 @@
           "no_state_file": [],
           "last_sync": {
             "date": "2026-12-22",
-            "lag": "9 days ago"
+            "lag": "10 days ago"
           },
           "drift_prs": 1,
           "drift_approx": true,
@@ -1104,7 +1104,7 @@
     {
       "repo": "lecture-python.myst",
       "title": "Intermediate Quantitative Economics with Python",
-      "lectures_total": 165,
+      "lectures_total": 167,
       "editions": [
         {
           "lang": "zh-cn",
@@ -1114,13 +1114,13 @@
           "review_state": "stalled",
           "lectures_translated": 152,
           "freshness": "computed",
-          "stale": 42,
+          "stale": 40,
           "no_state_file": [],
           "last_sync": {
-            "date": "2026-12-24",
-            "lag": "8 days ago"
+            "date": "2027-01-01",
+            "lag": "today"
           },
-          "drift_prs": 1,
+          "drift_prs": 2,
           "drift_approx": true,
           "automation": {
             "wired": true,
@@ -1134,10 +1134,10 @@
           "status_label": "Drifting",
           "review_lanes": {
             "mode": "shadow",
-            "verdicts": 77,
+            "verdicts": 79,
             "open_editor": {
-              "count": 15,
-              "median_age_days": 39,
+              "count": 16,
+              "median_age_days": 33,
               "oldest_age_days": 53
             },
             "auto_merge_recommended": {
@@ -1146,20 +1146,21 @@
             },
             "share": {
               "auto_merge": 9,
-              "editor": 68
+              "editor": 70
             },
             "would_auto_merge": {
-              "n": 51,
-              "agree": 51
+              "n": 53,
+              "agree": 53
             },
             "primary_editor": "HumphreyYang",
             "in_review_slugs": [
               "adam_marcet",
               "ak2",
-              "ak_aiyagari",
               "approximation_errors",
               "back_prop",
               "blackwell_kihlstrom",
+              "business_cycle_projection",
+              "capacity_overtime",
               "divergence_measures",
               "exchange_rate_learning",
               "exponential_families",
@@ -1190,7 +1191,6 @@
               "robust_permanent_income",
               "specification_tests",
               "turbulence_inference",
-              "two_computation",
               "util_rand_resp",
               "von_neumann_model",
               "wealth_dynamics"
@@ -1221,8 +1221,7 @@
             },
             {
               "slug": "ak_aiyagari",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "approximation_errors",
@@ -1254,6 +1253,14 @@
               "slug": "bounded_rationality",
               "state": "stale",
               "reason": "source"
+            },
+            {
+              "slug": "business_cycle_projection",
+              "state": "missing"
+            },
+            {
+              "slug": "capacity_overtime",
+              "state": "missing"
             },
             {
               "slug": "career",
@@ -1850,8 +1857,7 @@
             },
             {
               "slug": "two_computation",
-              "state": "stale",
-              "reason": "source"
+              "state": "fresh"
             },
             {
               "slug": "uncertainty_traps",
@@ -1993,11 +1999,11 @@
     }
   ],
   "verdict_capture": {
-    "last_run": "2027-01-01T03:26:34Z",
+    "last_run": "2027-01-02T03:23:08Z",
     "repos": 7,
     "repos_listed": 7,
     "failed_reads": 0,
-    "new_events": 0,
-    "last_complete_run": "2027-01-01T03:26:34Z"
+    "new_events": 3,
+    "last_complete_run": "2027-01-02T03:23:08Z"
   }
 }
